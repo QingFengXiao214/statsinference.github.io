@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 1,
+  "suite": {
+    "id": "iv-stress-2200-v1",
+    "title": "IV stress test",
+    "status": "Exploratory",
+    "totalTables": 2200,
+    "caseCount": 11,
+    "nominalCoverage": 0.95,
+    "target": "Local average treatment effect (LATE) among compliers",
+    "truth": 1,
+    "truthNote": "True LATE: 1 in every setting",
+    "note": "One data-generating process, 11 settings and 200 paired replications per setting. Each method evaluated the same 2,200 tables; all 11,000 evaluations completed, each with a 95% interval.",
+    "summaryNote": "Pooled across all 11 settings. RMSE is computed from pooled squared errors, not the mean of per-setting RMSEs; coverage uses all 2,200 attempted tables per method. The 11 tables within each replication share random numbers; pooled results depend on the mix of settings.",
+    "sourceNote": "Reported results checked 27 November 2026. Source: tabpfn-iv, runs/v3/stress/summary_stress.md. Design: Qiu, Tao and Zhou (2021), Section 6, DGP2 without interaction."
+  },
+  "methods": [
+    {
+      "id": "tabpfn_iv",
+      "label": "TabPFN-IV",
+      "estimator": "Augmented inverse-probability-weighted (AIPW) ratio estimate of LATE",
+      "folds": "Five shared cross-fitting folds",
+      "interval": "95% Wald interval based on the influence function",
+      "settings": "Frozen TabPFN 3.5 with a 397,507-parameter IV adapter (v0.3)."
+    },
+    {
+      "id": "linear",
+      "label": "Regularized linear",
+      "estimator": "Augmented inverse-probability-weighted (AIPW) ratio estimate of LATE",
+      "folds": "Five shared cross-fitting folds",
+      "interval": "95% percentile intervals from 50 whole-row bootstrap draws with full refitting.",
+      "settings": "Instrument, treatment and outcome regressions are fitted within each fold. Predicted instrument propensities are clipped to [0.05, 0.95] before the AIPW calculation."
+    },
+    {
+      "id": "rf",
+      "label": "Random forest",
+      "estimator": "Augmented inverse-probability-weighted (AIPW) ratio estimate of LATE",
+      "folds": "Five shared cross-fitting folds",
+      "interval": "95% percentile intervals from 50 whole-row bootstrap draws with full refitting.",
+      "settings": "Instrument, treatment and outcome regressions are fitted within each fold. Predicted instrument propensities are clipped to [0.05, 0.95] before the AIPW calculation."
+    },
+    {
+      "id": "xgb_td",
+      "label": "XGBoost-TD",
+      "estimator": "Augmented inverse-probability-weighted (AIPW) ratio estimate of LATE",
+      "folds": "Five shared cross-fitting folds",
+      "interval": "95% percentile intervals from 50 whole-row bootstrap draws with full refitting.",
+      "settings": "Instrument, treatment and outcome regressions are fitted within each fold. Predicted instrument propensities are clipped to [0.05, 0.95] before the AIPW calculation."
+    },
+    {
+      "id": "catboost_td",
+      "label": "CatBoost-TD",
+      "estimator": "Augmented inverse-probability-weighted (AIPW) ratio estimate of LATE",
+      "folds": "Five shared cross-fitting folds",
+      "interval": "95% percentile intervals from 50 whole-row bootstrap draws with full refitting.",
+      "settings": "Instrument, treatment and outcome regressions are fitted within each fold. Predicted instrument propensities are clipped to [0.05, 0.95] before the AIPW calculation."
+    }
+  ],
+  "settings": [
+    {
+      "id": "base",
+      "label": "Reference",
+      "sampleSize": 500,
+      "description": "No stress applied: 500 rows, 5 covariates, outcome noise SD 1; 1.47% of the population has an instrument propensity outside [0.05, 0.95]."
+    },
+    {
+      "id": "overlap10",
+      "label": "Weak instrument overlap: 10%",
+      "sampleSize": 500,
+      "description": "The share of the population with instrument propensity e(X) below 0.05 or above 0.95 is raised from 1.47% to 10% (10.11% in the tables); P(Z = 1) stays at 0.5. Rows: 500 | Covariates: 5 | Outcome noise SD: 1 Instrument propensity: e(X) = 0.01 + 0.98 expit(kappa t), with kappa = 1.590. Covariates and random numbers are held fixed; the instrument is reassigned and treatment and outcome follow from the same equations."
+    },
+    {
+      "id": "overlap20",
+      "label": "Weak instrument overlap: 20%",
+      "sampleSize": 500,
+      "description": "The share of the population with instrument propensity e(X) below 0.05 or above 0.95 is raised from 1.47% to 20% (20.24% in the tables); P(Z = 1) stays at 0.5. Rows: 500 | Covariates: 5 | Outcome noise SD: 1 Instrument propensity: e(X) = 0.01 + 0.98 expit(kappa t), with kappa = 2.041. Covariates and random numbers are held fixed; the instrument is reassigned and treatment and outcome follow from the same equations."
+    },
+    {
+      "id": "overlap30",
+      "label": "Weak instrument overlap: 30%",
+      "sampleSize": 500,
+      "description": "The share of the population with instrument propensity e(X) below 0.05 or above 0.95 is raised from 1.47% to 30% (30.14% in the tables); P(Z = 1) stays at 0.5. Rows: 500 | Covariates: 5 | Outcome noise SD: 1 Instrument propensity: e(X) = 0.01 + 0.98 expit(kappa t), with kappa = 2.524. Covariates and random numbers are held fixed; the instrument is reassigned and treatment and outcome follow from the same equations."
+    },
+    {
+      "id": "noise1.5",
+      "label": "Outcome noise SD: 1.5",
+      "sampleSize": 500,
+      "description": "The outcome's Gaussian noise term is multiplied by 1.5 (reference standard deviation 1); the noise draws are those of the reference tables. Rows: 500 | Covariates: 5 | Outcome noise SD: 1.5"
+    },
+    {
+      "id": "noise2.5",
+      "label": "Outcome noise SD: 2.5",
+      "sampleSize": 500,
+      "description": "The outcome's Gaussian noise term is multiplied by 2.5 (reference standard deviation 1); the noise draws are those of the reference tables. Rows: 500 | Covariates: 5 | Outcome noise SD: 2.5"
+    },
+    {
+      "id": "noise4",
+      "label": "Outcome noise SD: 4",
+      "sampleSize": 500,
+      "description": "The outcome's Gaussian noise term is multiplied by 4 (reference standard deviation 1); the noise draws are those of the reference tables. Rows: 500 | Covariates: 5 | Outcome noise SD: 4"
+    },
+    {
+      "id": "extra5",
+      "label": "Additional covariates: 5",
+      "sampleSize": 500,
+      "description": "5 independent N(0, 1) columns, unrelated to Z, D and Y, are appended to the 5 reference covariates (10 columns in total). Rows: 500 | Covariates: 10 | Outcome noise SD: 1"
+    },
+    {
+      "id": "extra20",
+      "label": "Additional covariates: 20",
+      "sampleSize": 500,
+      "description": "20 independent N(0, 1) columns, unrelated to Z, D and Y, are appended to the 5 reference covariates (25 columns in total). Rows: 500 | Covariates: 25 | Outcome noise SD: 1"
+    },
+    {
+      "id": "extra50",
+      "label": "Additional covariates: 50",
+      "sampleSize": 500,
+      "description": "50 independent N(0, 1) columns, unrelated to Z, D and Y, are appended to the 5 reference covariates (55 columns in total). Rows: 500 | Covariates: 55 | Outcome noise SD: 1"
+    },
+    {
+      "id": "small250",
+      "label": "Sample size: 250",
+      "sampleSize": 250,
+      "description": "250 of the 500 rows of each reference table, drawn with equal probability without replacement. Rows: 250 | Covariates: 5 | Outcome noise SD: 1"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "qiu_dgp2_no_interaction",
+      "label": "Qiu DGP2 without interaction",
+      "description": "Z is the binary instrument, D the binary treatment, Y the continuous outcome, and X the covariates. The five reference covariates are Gaussian with variance 1 and correlation 0.5 raised to the distance between their column indices. There are no defiers. Let t = X1 + X2/4 + X3/9 + X4/16 + X5/25 and expit(u) = 1 / (1 + exp(-u)). The reference instrument propensity is e(X) = expit(t)."
+    }
+  ],
+  "summary": {
+    "tabpfn_iv": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "hits": 2064,
+      "bias": 0.0098,
+      "rmse": 0.4009,
+      "coverage": 0.9381818181818182,
+      "meanCiLength": 1.3416
+    },
+    "linear": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "hits": 2022,
+      "bias": 0.0523,
+      "rmse": 0.4241,
+      "coverage": 0.9190909090909091,
+      "meanCiLength": 1.4641
+    },
+    "rf": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "hits": 1846,
+      "bias": 0.0286,
+      "rmse": 0.4848,
+      "coverage": 0.8390909090909091,
+      "meanCiLength": 1.1444
+    },
+    "xgb_td": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "hits": 2179,
+      "bias": 0.2173,
+      "rmse": 6.1149,
+      "coverage": 0.9904545454545455,
+      "meanCiLength": 3.6987
+    },
+    "catboost_td": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "hits": 2091,
+      "bias": 0.3547,
+      "rmse": 1.1003,
+      "coverage": 0.9504545454545454,
+      "meanCiLength": 3.3891
+    }
+  },
+  "cases": [
+    {
+      "id": "base--qiu_dgp2_no_interaction",
+      "settingId": "base",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 190,
+          "bias": 0.0121,
+          "rmse": 0.2532,
+          "coverage": 0.95,
+          "meanCiLength": 0.9508
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 181,
+          "bias": 0.0283,
+          "rmse": 0.2639,
+          "coverage": 0.905,
+          "meanCiLength": 0.9383
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 184,
+          "bias": 0.0816,
+          "rmse": 0.3404,
+          "coverage": 0.92,
+          "meanCiLength": 0.8523
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 199,
+          "bias": 0.3071,
+          "rmse": 0.716,
+          "coverage": 0.995,
+          "meanCiLength": 2.5667
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.1249,
+          "rmse": 0.574,
+          "coverage": 1.0,
+          "meanCiLength": 2.4324
+        }
+      }
+    },
+    {
+      "id": "overlap10--qiu_dgp2_no_interaction",
+      "settingId": "overlap10",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 187,
+          "bias": 0.011,
+          "rmse": 0.2622,
+          "coverage": 0.935,
+          "meanCiLength": 0.9293
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 183,
+          "bias": 0.0688,
+          "rmse": 0.2858,
+          "coverage": 0.915,
+          "meanCiLength": 1.0797
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 169,
+          "bias": 0.0377,
+          "rmse": 0.3247,
+          "coverage": 0.845,
+          "meanCiLength": 0.8693
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 198,
+          "bias": 0.3594,
+          "rmse": 0.7574,
+          "coverage": 0.99,
+          "meanCiLength": 2.5469
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 181,
+          "bias": 0.503,
+          "rmse": 0.8795,
+          "coverage": 0.905,
+          "meanCiLength": 2.3011
+        }
+      }
+    },
+    {
+      "id": "overlap20--qiu_dgp2_no_interaction",
+      "settingId": "overlap20",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 186,
+          "bias": 0.0127,
+          "rmse": 0.2719,
+          "coverage": 0.93,
+          "meanCiLength": 0.9354
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 178,
+          "bias": 0.1281,
+          "rmse": 0.3293,
+          "coverage": 0.89,
+          "meanCiLength": 1.1554
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 165,
+          "bias": -0.0138,
+          "rmse": 0.3101,
+          "coverage": 0.825,
+          "meanCiLength": 0.8865
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 198,
+          "bias": 0.3709,
+          "rmse": 0.7204,
+          "coverage": 0.99,
+          "meanCiLength": 2.4547
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 168,
+          "bias": 0.6152,
+          "rmse": 0.8502,
+          "coverage": 0.84,
+          "meanCiLength": 2.3003
+        }
+      }
+    },
+    {
+      "id": "overlap30--qiu_dgp2_no_interaction",
+      "settingId": "overlap30",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 180,
+          "bias": -0.0051,
+          "rmse": 0.3035,
+          "coverage": 0.9,
+          "meanCiLength": 0.9576
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 173,
+          "bias": 0.1721,
+          "rmse": 0.3556,
+          "coverage": 0.865,
+          "meanCiLength": 1.2248
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 165,
+          "bias": -0.0605,
+          "rmse": 0.3355,
+          "coverage": 0.825,
+          "meanCiLength": 1.0002
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 196,
+          "bias": 0.406,
+          "rmse": 0.8059,
+          "coverage": 0.98,
+          "meanCiLength": 2.3733
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 147,
+          "bias": 0.8132,
+          "rmse": 1.1059,
+          "coverage": 0.735,
+          "meanCiLength": 2.4467
+        }
+      }
+    },
+    {
+      "id": "noise1.5--qiu_dgp2_no_interaction",
+      "settingId": "noise1.5",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 188,
+          "bias": 0.0118,
+          "rmse": 0.3455,
+          "coverage": 0.94,
+          "meanCiLength": 1.319
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 186,
+          "bias": 0.0264,
+          "rmse": 0.3601,
+          "coverage": 0.93,
+          "meanCiLength": 1.3464
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 184,
+          "bias": 0.0846,
+          "rmse": 0.4511,
+          "coverage": 0.92,
+          "meanCiLength": 1.147
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 199,
+          "bias": 0.3044,
+          "rmse": 0.8925,
+          "coverage": 0.995,
+          "meanCiLength": 3.4493
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.1362,
+          "rmse": 0.7077,
+          "coverage": 1.0,
+          "meanCiLength": 3.1586
+        }
+      }
+    },
+    {
+      "id": "noise2.5--qiu_dgp2_no_interaction",
+      "settingId": "noise2.5",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 189,
+          "bias": 0.0137,
+          "rmse": 0.5474,
+          "coverage": 0.945,
+          "meanCiLength": 2.1031
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 185,
+          "bias": 0.04,
+          "rmse": 0.5655,
+          "coverage": 0.925,
+          "meanCiLength": 2.1182
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 186,
+          "bias": 0.0786,
+          "rmse": 0.6892,
+          "coverage": 0.93,
+          "meanCiLength": 1.7961
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 197,
+          "bias": 0.1642,
+          "rmse": 1.3371,
+          "coverage": 0.985,
+          "meanCiLength": 5.3644
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.1715,
+          "rmse": 1.0813,
+          "coverage": 1.0,
+          "meanCiLength": 4.8317
+        }
+      }
+    },
+    {
+      "id": "noise4--qiu_dgp2_no_interaction",
+      "settingId": "noise4",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 189,
+          "bias": 0.005,
+          "rmse": 0.8593,
+          "coverage": 0.945,
+          "meanCiLength": 3.3122
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 183,
+          "bias": 0.026,
+          "rmse": 0.8797,
+          "coverage": 0.915,
+          "meanCiLength": 3.3322
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 183,
+          "bias": 0.0736,
+          "rmse": 1.0642,
+          "coverage": 0.915,
+          "meanCiLength": 2.8149
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 199,
+          "bias": -0.0664,
+          "rmse": 2.1356,
+          "coverage": 0.995,
+          "meanCiLength": 8.4379
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.125,
+          "rmse": 1.669,
+          "coverage": 1.0,
+          "meanCiLength": 7.3124
+        }
+      }
+    },
+    {
+      "id": "extra5--qiu_dgp2_no_interaction",
+      "settingId": "extra5",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 189,
+          "bias": 0.0077,
+          "rmse": 0.2534,
+          "coverage": 0.945,
+          "meanCiLength": 0.9573
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 182,
+          "bias": 0.031,
+          "rmse": 0.2557,
+          "coverage": 0.91,
+          "meanCiLength": 0.9724
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 159,
+          "bias": 0.0235,
+          "rmse": 0.2717,
+          "coverage": 0.795,
+          "meanCiLength": 0.7302
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.3587,
+          "rmse": 0.7838,
+          "coverage": 1.0,
+          "meanCiLength": 2.5958
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 199,
+          "bias": 0.2944,
+          "rmse": 0.698,
+          "coverage": 0.995,
+          "meanCiLength": 2.4506
+        }
+      }
+    },
+    {
+      "id": "extra20--qiu_dgp2_no_interaction",
+      "settingId": "extra20",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 189,
+          "bias": 0.0244,
+          "rmse": 0.2595,
+          "coverage": 0.945,
+          "meanCiLength": 0.9831
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 186,
+          "bias": 0.0322,
+          "rmse": 0.2797,
+          "coverage": 0.93,
+          "meanCiLength": 1.0543
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 135,
+          "bias": -0.0281,
+          "rmse": 0.2262,
+          "coverage": 0.675,
+          "meanCiLength": 0.62
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 196,
+          "bias": 0.5289,
+          "rmse": 0.9215,
+          "coverage": 0.98,
+          "meanCiLength": 2.8554
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 198,
+          "bias": 0.2552,
+          "rmse": 0.9932,
+          "coverage": 0.99,
+          "meanCiLength": 2.4777
+        }
+      }
+    },
+    {
+      "id": "extra50--qiu_dgp2_no_interaction",
+      "settingId": "extra50",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 188,
+          "bias": 0.0269,
+          "rmse": 0.2513,
+          "coverage": 0.94,
+          "meanCiLength": 0.9533
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 198,
+          "bias": 0.0082,
+          "rmse": 0.3152,
+          "coverage": 0.99,
+          "meanCiLength": 1.4578
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 130,
+          "bias": -0.0511,
+          "rmse": 0.2122,
+          "coverage": 0.65,
+          "meanCiLength": 0.5971
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 197,
+          "bias": 0.648,
+          "rmse": 1.0876,
+          "coverage": 0.985,
+          "meanCiLength": 2.9789
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": 0.542,
+          "rmse": 1.4517,
+          "coverage": 1.0,
+          "meanCiLength": 2.5328
+        }
+      }
+    },
+    {
+      "id": "small250--qiu_dgp2_no_interaction",
+      "settingId": "small250",
+      "mechanismId": "qiu_dgp2_no_interaction",
+      "n": 200,
+      "results": {
+        "tabpfn_iv": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 189,
+          "bias": -0.0125,
+          "rmse": 0.3415,
+          "coverage": 0.945,
+          "meanCiLength": 1.3561
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 187,
+          "bias": 0.0148,
+          "rmse": 0.3548,
+          "coverage": 0.935,
+          "meanCiLength": 1.4251
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 186,
+          "bias": 0.0888,
+          "rmse": 0.4179,
+          "coverage": 0.93,
+          "meanCiLength": 1.275
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 200,
+          "bias": -0.9908,
+          "rmse": 19.9816,
+          "coverage": 1.0,
+          "meanCiLength": 5.062
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "hits": 198,
+          "bias": 0.3212,
+          "rmse": 1.4941,
+          "coverage": 0.99,
+          "meanCiLength": 5.0363
+        }
+      }
+    }
+  ],
+  "pooledCases": [],
+  "paired": []
+}
