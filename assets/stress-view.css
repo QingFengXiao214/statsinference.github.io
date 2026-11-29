@@ -8,6 +8,8 @@
 .stress-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:8px 0 20px}
 .stress-intro h2{font:500 26px/1.2 var(--display);color:var(--fg);margin:4px 0 9px}
 .stress-intro p{max-width:860px;margin:5px 0;color:var(--muted);font:12px/1.6 var(--body)}
+.stress-report-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.stress-report-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .stress-eyebrow{font:600 10px/1.5 var(--body);letter-spacing:.08em;color:var(--accent)}
 .stress-suite-count{color:var(--muted);font:11px/1.5 var(--mono);white-space:nowrap;margin-top:7px}
 .stress-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
