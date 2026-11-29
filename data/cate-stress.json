@@ -1,0 +1,5217 @@
+{
+  "schemaVersion": 1,
+  "suite": {
+    "id": "cate-stress-2200-v1",
+    "title": "CATE stress test",
+    "status": "Exploratory",
+    "totalTables": 2200,
+    "caseCount": 44,
+    "nominalCoverage": 0.95,
+    "target": "Population-specific CATE at a fixed query point",
+    "note": "200 independent populations; 11 paired settings per population.",
+    "summaryNote": "Metrics are pooled within each checkpoint, then averaged over checkpoints. Coverage counts repeated evaluations; table counts refer to distinct tables.",
+    "sourceNote": "Frozen v7_stress_four design; four DGP families."
+  },
+  "methods": [
+    {
+      "id": "trained",
+      "label": "CausalPFN (trained)",
+      "checkpointCount": 3
+    },
+    {
+      "id": "linear",
+      "label": "Regularized linear",
+      "checkpointCount": 1
+    },
+    {
+      "id": "rf",
+      "label": "Random forest",
+      "checkpointCount": 1
+    },
+    {
+      "id": "xgb_td",
+      "label": "XGBoost-TD",
+      "checkpointCount": 1
+    },
+    {
+      "id": "catboost_td",
+      "label": "CatBoost-TD",
+      "checkpointCount": 1
+    },
+    {
+      "id": "official_v5",
+      "label": "CausalPFN (official)",
+      "checkpointCount": 1
+    }
+  ],
+  "settings": [
+    {
+      "id": "base",
+      "label": "Reference",
+      "sampleSize": 500,
+      "description": "Original reference setting."
+    },
+    {
+      "id": "overlap10",
+      "label": "Weak overlap: 10%",
+      "sampleSize": 500,
+      "description": "Weak overlap: 10%"
+    },
+    {
+      "id": "overlap20",
+      "label": "Weak overlap: 20%",
+      "sampleSize": 500,
+      "description": "Weak overlap: 20%"
+    },
+    {
+      "id": "overlap30",
+      "label": "Weak overlap: 30%",
+      "sampleSize": 500,
+      "description": "Weak overlap: 30%"
+    },
+    {
+      "id": "noise1.5",
+      "label": "Outcome noise: 1.5",
+      "sampleSize": 500,
+      "description": "Outcome noise: 1.5"
+    },
+    {
+      "id": "noise2.5",
+      "label": "Outcome noise: 2.5",
+      "sampleSize": 500,
+      "description": "Outcome noise: 2.5"
+    },
+    {
+      "id": "noise4",
+      "label": "Outcome noise: 4",
+      "sampleSize": 500,
+      "description": "Outcome noise: 4"
+    },
+    {
+      "id": "extra5",
+      "label": "Additional covariates: 5",
+      "sampleSize": 500,
+      "description": "Additional covariates: 5"
+    },
+    {
+      "id": "extra20",
+      "label": "Additional covariates: 20",
+      "sampleSize": 500,
+      "description": "Additional covariates: 20"
+    },
+    {
+      "id": "extra50",
+      "label": "Additional covariates: 50",
+      "sampleSize": 500,
+      "description": "Additional covariates: 50"
+    },
+    {
+      "id": "small250",
+      "label": "Sample size: 250",
+      "sampleSize": 250,
+      "description": "Sample size: 250"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "D03",
+      "label": "A01: Constant effect",
+      "description": "Constant effect"
+    },
+    {
+      "id": "D04",
+      "label": "A02: Piecewise-linear heterogeneity",
+      "description": "Piecewise-linear heterogeneity"
+    },
+    {
+      "id": "D05",
+      "label": "A03: Zero effect",
+      "description": "Zero effect"
+    },
+    {
+      "id": "D08",
+      "label": "A04: Smooth heterogeneity",
+      "description": "Smooth heterogeneity"
+    }
+  ],
+  "summary": {
+    "trained": {
+      "n": 6600,
+      "succeeded": 6600,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 3,
+      "hits": 6354,
+      "bias": 0.07546389544860405,
+      "rmse": 0.48761006921454825,
+      "coverage": 0.9627272727272728,
+      "meanCiLength": 1.6484773680237899
+    },
+    "linear": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 1,
+      "hits": 1522,
+      "bias": 0.05134929248271251,
+      "rmse": 0.7724050982211781,
+      "coverage": 0.6918181818181818,
+      "meanCiLength": 1.5451135473644113
+    },
+    "rf": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 1,
+      "hits": 1787,
+      "bias": -0.1550453489628941,
+      "rmse": 0.8435261847641772,
+      "coverage": 0.8122727272727273,
+      "meanCiLength": 1.9494491430176095
+    },
+    "xgb_td": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 1,
+      "hits": 1712,
+      "bias": -0.19078961993915422,
+      "rmse": 0.7353849599415877,
+      "coverage": 0.7781818181818182,
+      "meanCiLength": 1.77662253219258
+    },
+    "catboost_td": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 1,
+      "hits": 1100,
+      "bias": -0.2761791262882297,
+      "rmse": 0.85460082150075,
+      "coverage": 0.5,
+      "meanCiLength": 1.3136110765129576
+    },
+    "official_v5": {
+      "n": 2200,
+      "succeeded": 2200,
+      "failed": 0,
+      "tableCount": 2200,
+      "checkpointCount": 1,
+      "hits": 2200,
+      "bias": -0.005958303919840116,
+      "rmse": 0.48615482049553993,
+      "coverage": 1,
+      "meanCiLength": 9.02998541675405
+    }
+  },
+  "cases": [
+    {
+      "id": "base--D03",
+      "settingId": "base",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 147,
+          "bias": -0.006887533429901684,
+          "rmse": 0.12776628891827213,
+          "coverage": 1,
+          "meanCiLength": 0.6988509461080947
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 20,
+          "bias": 0.06606834310205673,
+          "rmse": 0.8159989398653592,
+          "coverage": 0.40816326530612246,
+          "meanCiLength": 0.7674764399206513
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": -0.40442140651647795,
+          "rmse": 0.834120464467742,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 1.814328278278696
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.2998685262847596,
+          "rmse": 0.832372545394724,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.6872138531048
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.4474777701156156,
+          "rmse": 0.7839400794277377,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.5963992323407104
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.00833738214762044,
+          "rmse": 0.2618255105635258,
+          "coverage": 1,
+          "meanCiLength": 7.527415679693339
+        }
+      }
+    },
+    {
+      "id": "base--D04",
+      "settingId": "base",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 142,
+          "bias": 0.047700751438752666,
+          "rmse": 0.23930761610145748,
+          "coverage": 0.9659863945578231,
+          "meanCiLength": 0.9645937713224213
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": 0.09369687151008572,
+          "rmse": 0.6097421507212565,
+          "coverage": 0.5102040816326531,
+          "meanCiLength": 0.9370333293345988
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 37,
+          "bias": 0.03810536609065319,
+          "rmse": 0.49847838316774806,
+          "coverage": 0.7551020408163265,
+          "meanCiLength": 1.4324306616135127
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": 0.0993687176698989,
+          "rmse": 0.4907931452723489,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.3165421440180543
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 24,
+          "bias": 0.1697169361296109,
+          "rmse": 0.8145066455876235,
+          "coverage": 0.4897959183673469,
+          "meanCiLength": 1.0841940260036107
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.09967334169838934,
+          "rmse": 0.3163600937674087,
+          "coverage": 1,
+          "meanCiLength": 6.625839793756275
+        }
+      }
+    },
+    {
+      "id": "base--D05",
+      "settingId": "base",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 159,
+          "bias": -0.005069257023761857,
+          "rmse": 0.10744693506869357,
+          "coverage": 1,
+          "meanCiLength": 0.6036028136622231
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.009220149019652945,
+          "rmse": 0.2629045264813718,
+          "coverage": 0.7924528301886793,
+          "meanCiLength": 0.751041625106438
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.08725084888552818,
+          "rmse": 0.4425798759110433,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 1.202965373125942
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.15119650507837815,
+          "rmse": 0.3206641399302165,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 1.0927131281248381
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": -0.2739364509013886,
+          "rmse": 0.40790704652906895,
+          "coverage": 0.7169811320754716,
+          "meanCiLength": 0.8750892489152204
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.02403383350027739,
+          "rmse": 0.20718078663314418,
+          "coverage": 1,
+          "meanCiLength": 5.7162706692912355
+        }
+      }
+    },
+    {
+      "id": "base--D08",
+      "settingId": "base",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 135,
+          "bias": 0.08639841803167123,
+          "rmse": 0.36487231623692057,
+          "coverage": 0.9183673469387755,
+          "meanCiLength": 1.1593524104072934
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": 0.07319006214623716,
+          "rmse": 0.6422216107932964,
+          "coverage": 0.5102040816326531,
+          "meanCiLength": 1.086325022101901
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": -0.04826867602836365,
+          "rmse": 0.5684335388794657,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 1.429327448557516
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.11709294310598571,
+          "rmse": 0.5765762583504436,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.2692602751628324
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 11,
+          "bias": -0.18926393456793786,
+          "rmse": 0.71396650860206,
+          "coverage": 0.22448979591836735,
+          "meanCiLength": 0.7361341584397821
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.008443403859930478,
+          "rmse": 0.5535257400092515,
+          "coverage": 1,
+          "meanCiLength": 6.330498395252617
+        }
+      }
+    },
+    {
+      "id": "overlap10--D03",
+      "settingId": "overlap10",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 147,
+          "bias": -0.01254967909318256,
+          "rmse": 0.12201663133886316,
+          "coverage": 1,
+          "meanCiLength": 0.7143727824041227
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": 0.046018049356745194,
+          "rmse": 0.9358547371252068,
+          "coverage": 0.3673469387755102,
+          "meanCiLength": 0.7734876706377432
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.5065287997110258,
+          "rmse": 0.9209406682455723,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.7662166724120956
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 37,
+          "bias": -0.41301422619938044,
+          "rmse": 0.8584233321192464,
+          "coverage": 0.7551020408163265,
+          "meanCiLength": 1.6635351209587663
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 32,
+          "bias": -0.5809049405820192,
+          "rmse": 0.8632320328883548,
+          "coverage": 0.6530612244897959,
+          "meanCiLength": 1.5905466109785078
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.01756054746472747,
+          "rmse": 0.2877613091097849,
+          "coverage": 1,
+          "meanCiLength": 7.477847540034913
+        }
+      }
+    },
+    {
+      "id": "overlap10--D04",
+      "settingId": "overlap10",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 141,
+          "bias": 0.06156322952305737,
+          "rmse": 0.24845358136688875,
+          "coverage": 0.9591836734693877,
+          "meanCiLength": 0.9805967571581302
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 23,
+          "bias": 0.04330182533664153,
+          "rmse": 0.6730517937426789,
+          "coverage": 0.46938775510204084,
+          "meanCiLength": 1.016878891343161
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": 0.14414527964849053,
+          "rmse": 0.552133760590926,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.4810813110758072
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": 0.2003483842300269,
+          "rmse": 0.5551583201939693,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 1.363792062769715
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 26,
+          "bias": 0.3385013217944936,
+          "rmse": 0.8640071378513889,
+          "coverage": 0.5306122448979592,
+          "meanCiLength": 1.085256435740454
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.13573449368781426,
+          "rmse": 0.36478379939049843,
+          "coverage": 1,
+          "meanCiLength": 6.674936379917651
+        }
+      }
+    },
+    {
+      "id": "overlap10--D05",
+      "settingId": "overlap10",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 158,
+          "bias": -0.023762692539197095,
+          "rmse": 0.13404882063749934,
+          "coverage": 0.9937106918238994,
+          "meanCiLength": 0.6737317223593874
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.0069228088660278795,
+          "rmse": 0.28895281605078454,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 0.819004327100588
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 48,
+          "bias": -0.1619827166148953,
+          "rmse": 0.4285570548739399,
+          "coverage": 0.9056603773584906,
+          "meanCiLength": 1.2696116827984028
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 44,
+          "bias": -0.3691430504732537,
+          "rmse": 0.47044308507182014,
+          "coverage": 0.8301886792452831,
+          "meanCiLength": 1.178445084744291
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 27,
+          "bias": -0.5037657864180938,
+          "rmse": 0.5719523499870037,
+          "coverage": 0.5094339622641509,
+          "meanCiLength": 0.8866464984421354
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.07169295608050105,
+          "rmse": 0.2472343902876497,
+          "coverage": 1,
+          "meanCiLength": 5.723506029241085
+        }
+      }
+    },
+    {
+      "id": "overlap10--D08",
+      "settingId": "overlap10",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 135,
+          "bias": 0.0975267915264358,
+          "rmse": 0.3451392435809446,
+          "coverage": 0.9183673469387755,
+          "meanCiLength": 1.1845389320736839
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 29,
+          "bias": 0.04003500276187852,
+          "rmse": 0.6531163995720305,
+          "coverage": 0.5918367346938775,
+          "meanCiLength": 1.0781220782218481
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": -0.17086378528551277,
+          "rmse": 0.6176419116944618,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.4376940231216773
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 34,
+          "bias": -0.2873674861459426,
+          "rmse": 0.7252698220009882,
+          "coverage": 0.6938775510204082,
+          "meanCiLength": 1.3108243399947803
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": -0.4354112314763444,
+          "rmse": 0.8370106519132495,
+          "coverage": 0.3673469387755102,
+          "meanCiLength": 0.7398312095837781
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.06804449315022182,
+          "rmse": 0.5535723846511331,
+          "coverage": 1,
+          "meanCiLength": 6.297418368100942
+        }
+      }
+    },
+    {
+      "id": "overlap20--D03",
+      "settingId": "overlap20",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 147,
+          "bias": -0.02643492534084392,
+          "rmse": 0.14445322361783508,
+          "coverage": 1,
+          "meanCiLength": 0.7289240746853911
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 14,
+          "bias": 0.014502266512175658,
+          "rmse": 1.025333946606961,
+          "coverage": 0.2857142857142857,
+          "meanCiLength": 0.7924444465432031
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": -0.6038670712061566,
+          "rmse": 1.0030920927680238,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.7453217996924681
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 35,
+          "bias": -0.4850816631401964,
+          "rmse": 0.9262302992107933,
+          "coverage": 0.7142857142857143,
+          "meanCiLength": 1.6215524073055354
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 29,
+          "bias": -0.6469449967808546,
+          "rmse": 0.9529387639620078,
+          "coverage": 0.5918367346938775,
+          "meanCiLength": 1.5366583583558129
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.019646513467377412,
+          "rmse": 0.33057195884730545,
+          "coverage": 1,
+          "meanCiLength": 7.408949522901599
+        }
+      }
+    },
+    {
+      "id": "overlap20--D04",
+      "settingId": "overlap20",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 143,
+          "bias": 0.048525750477617625,
+          "rmse": 0.2547767689517659,
+          "coverage": 0.9727891156462585,
+          "meanCiLength": 1.0000011395586996
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": -0.008402344915290594,
+          "rmse": 0.702357271807987,
+          "coverage": 0.5102040816326531,
+          "meanCiLength": 1.0333304709773188
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": 0.19714793731997513,
+          "rmse": 0.6252571300584248,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.479338548823547
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": 0.2510748264439004,
+          "rmse": 0.630270980686861,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.3428253402241161
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 24,
+          "bias": 0.3672912740511914,
+          "rmse": 0.8871502781157772,
+          "coverage": 0.4897959183673469,
+          "meanCiLength": 1.0835514878446464
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.08912534274426602,
+          "rmse": 0.38787719590229447,
+          "coverage": 1,
+          "meanCiLength": 6.724642456951446
+        }
+      }
+    },
+    {
+      "id": "overlap20--D05",
+      "settingId": "overlap20",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 158,
+          "bias": -0.01641440471200823,
+          "rmse": 0.13997788488117335,
+          "coverage": 0.9937106918238994,
+          "meanCiLength": 0.6822687104906676
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 51,
+          "bias": 0.012489007484713252,
+          "rmse": 0.2847368721866479,
+          "coverage": 0.9622641509433962,
+          "meanCiLength": 0.8363807437858681
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.11516239297232246,
+          "rmse": 0.4303484185190262,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 1.272248196688271
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 47,
+          "bias": -0.37599868092439925,
+          "rmse": 0.47968683765093073,
+          "coverage": 0.8867924528301887,
+          "meanCiLength": 1.1934606606379712
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": -0.504451730741926,
+          "rmse": 0.5803601152520139,
+          "coverage": 0.4716981132075472,
+          "meanCiLength": 0.880577238035028
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.05622837282520428,
+          "rmse": 0.2439350198769534,
+          "coverage": 1,
+          "meanCiLength": 5.733418819683743
+        }
+      }
+    },
+    {
+      "id": "overlap20--D08",
+      "settingId": "overlap20",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 137,
+          "bias": 0.09323029106256082,
+          "rmse": 0.33083543045200237,
+          "coverage": 0.9319727891156462,
+          "meanCiLength": 1.1907782603283317
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 27,
+          "bias": 0.02957940520814595,
+          "rmse": 0.6505050318834187,
+          "coverage": 0.5510204081632653,
+          "meanCiLength": 1.098934445287418
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.17653252923386317,
+          "rmse": 0.6213096394626574,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.4421606082173697
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 32,
+          "bias": -0.30426207398994454,
+          "rmse": 0.7452910153579293,
+          "coverage": 0.6530612244897959,
+          "meanCiLength": 1.287638944422978
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 17,
+          "bias": -0.45918720210806063,
+          "rmse": 0.8251653224195226,
+          "coverage": 0.3469387755102041,
+          "meanCiLength": 0.7330229020586512
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.08003376663773942,
+          "rmse": 0.5652327421434804,
+          "coverage": 1,
+          "meanCiLength": 6.296226440928715
+        }
+      }
+    },
+    {
+      "id": "overlap30--D03",
+      "settingId": "overlap30",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 146,
+          "bias": -0.042922557819830384,
+          "rmse": 0.14948667982914873,
+          "coverage": 0.9931972789115646,
+          "meanCiLength": 0.7438739873468876
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 12,
+          "bias": 0.02850251995135011,
+          "rmse": 1.0912092643713591,
+          "coverage": 0.24489795918367346,
+          "meanCiLength": 0.8011977494380819
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 27,
+          "bias": -0.7015684045827251,
+          "rmse": 1.0706538097306826,
+          "coverage": 0.5510204081632653,
+          "meanCiLength": 1.667891013431672
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 31,
+          "bias": -0.5777036330203905,
+          "rmse": 0.9893144354740456,
+          "coverage": 0.6326530612244898,
+          "meanCiLength": 1.5870648371072826
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": -0.7969849440114515,
+          "rmse": 1.0959400741652372,
+          "coverage": 0.5102040816326531,
+          "meanCiLength": 1.508983395449171
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.029317147682709335,
+          "rmse": 0.31797030053317954,
+          "coverage": 1,
+          "meanCiLength": 7.3593676644762525
+        }
+      }
+    },
+    {
+      "id": "overlap30--D04",
+      "settingId": "overlap30",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 141,
+          "bias": 0.04820387424530174,
+          "rmse": 0.26238582835916413,
+          "coverage": 0.9591836734693877,
+          "meanCiLength": 1.0223045521764222
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 22,
+          "bias": -0.06101102334643362,
+          "rmse": 0.7330079741553365,
+          "coverage": 0.4489795918367347,
+          "meanCiLength": 1.0532378754869127
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": 0.22849518258519708,
+          "rmse": 0.6425948114245423,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.5223542885499644
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": 0.2563430424477733,
+          "rmse": 0.6203129278363182,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.418998050126532
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 23,
+          "bias": 0.4680378692568925,
+          "rmse": 0.9576745287476535,
+          "coverage": 0.46938775510204084,
+          "meanCiLength": 1.110469794881587
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.05336483767934209,
+          "rmse": 0.41108835680087485,
+          "coverage": 1,
+          "meanCiLength": 6.722881552645291
+        }
+      }
+    },
+    {
+      "id": "overlap30--D05",
+      "settingId": "overlap30",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 158,
+          "bias": -0.018923628208397318,
+          "rmse": 0.14336986149677225,
+          "coverage": 0.9937106918238994,
+          "meanCiLength": 0.685883398888246
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 51,
+          "bias": 0.006421718397068571,
+          "rmse": 0.2694484302352635,
+          "coverage": 0.9622641509433962,
+          "meanCiLength": 0.8370818131609908
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.13039464067499437,
+          "rmse": 0.43586038666693666,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 1.2732315457711327
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.3972762466654322,
+          "rmse": 0.490876113974298,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 1.2067559475781184
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 24,
+          "bias": -0.5388996005058289,
+          "rmse": 0.5978321751443356,
+          "coverage": 0.4528301886792453,
+          "meanCiLength": 0.8748348009876273
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.06028247362016834,
+          "rmse": 0.23039375321941646,
+          "coverage": 1,
+          "meanCiLength": 5.726012867362954
+        }
+      }
+    },
+    {
+      "id": "overlap30--D08",
+      "settingId": "overlap30",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 136,
+          "bias": 0.09206664620703561,
+          "rmse": 0.32622620428077315,
+          "coverage": 0.9251700680272109,
+          "meanCiLength": 1.1926695667967504
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 27,
+          "bias": 0.018507222681869693,
+          "rmse": 0.648004861754516,
+          "coverage": 0.5510204081632653,
+          "meanCiLength": 1.095625472137366
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.2049996378701307,
+          "rmse": 0.6427354649124308,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.4218313645027991
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 31,
+          "bias": -0.35328073677016375,
+          "rmse": 0.7733272112055251,
+          "coverage": 0.6326530612244898,
+          "meanCiLength": 1.2648551576488594
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": -0.4718399745298002,
+          "rmse": 0.8434586294004616,
+          "coverage": 0.3673469387755102,
+          "meanCiLength": 0.7270016587027633
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.09338180243665714,
+          "rmse": 0.5617080271234538,
+          "coverage": 1,
+          "meanCiLength": 6.296070768342243
+        }
+      }
+    },
+    {
+      "id": "noise1.5--D03",
+      "settingId": "noise1.5",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 146,
+          "bias": 0.02093436827427669,
+          "rmse": 0.17461459639524796,
+          "coverage": 0.9931972789115646,
+          "meanCiLength": 0.9496249852664008
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 28,
+          "bias": 0.0640557798835622,
+          "rmse": 0.8477542535363801,
+          "coverage": 0.5714285714285714,
+          "meanCiLength": 1.0282681848294797
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.3683532140121215,
+          "rmse": 0.9369811610757407,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 2.314180822556534
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.3985642474427191,
+          "rmse": 0.9937238343599786,
+          "coverage": 0.8571428571428571,
+          "meanCiLength": 2.2231820521657637
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": -0.5276571530066867,
+          "rmse": 0.9383140131432722,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 2.078209460972599
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.0031881480020296165,
+          "rmse": 0.3732407215764829,
+          "coverage": 1,
+          "meanCiLength": 9.88573186972258
+        }
+      }
+    },
+    {
+      "id": "noise1.5--D04",
+      "settingId": "noise1.5",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 142,
+          "bias": 0.06135417221224585,
+          "rmse": 0.3443967455102793,
+          "coverage": 0.9659863945578231,
+          "meanCiLength": 1.327635055686645
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 34,
+          "bias": 0.11946629486344082,
+          "rmse": 0.6588048387641131,
+          "coverage": 0.6938775510204082,
+          "meanCiLength": 1.291119582000601
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.009005521364554039,
+          "rmse": 0.6091314653509444,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.9431592846997052
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": 0.17302004831807907,
+          "rmse": 0.665144562187667,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.801331526956768
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": 0.19484430614652634,
+          "rmse": 0.8674104947608412,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.4060262707838482
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.1281627166993014,
+          "rmse": 0.4284325831859234,
+          "coverage": 1,
+          "meanCiLength": 9.393585643032731
+        }
+      }
+    },
+    {
+      "id": "noise1.5--D05",
+      "settingId": "noise1.5",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 159,
+          "bias": 0.02462770528622768,
+          "rmse": 0.15915133706995394,
+          "coverage": 1,
+          "meanCiLength": 0.8390777595106911
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.008317183216735403,
+          "rmse": 0.39183940382307697,
+          "coverage": 0.7924528301886793,
+          "meanCiLength": 1.1180272595904355
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.12294125124529127,
+          "rmse": 0.646416422960187,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 1.72634451073962
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.23114922889420447,
+          "rmse": 0.3975601807952383,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 1.5673314560941893
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.2645785317141211,
+          "rmse": 0.4166812630048444,
+          "coverage": 0.7924528301886793,
+          "meanCiLength": 1.2072265325159817
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.04010643707279036,
+          "rmse": 0.3051484992320307,
+          "coverage": 1,
+          "meanCiLength": 8.45647444061824
+        }
+      }
+    },
+    {
+      "id": "noise1.5--D08",
+      "settingId": "noise1.5",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 138,
+          "bias": 0.12924591393787824,
+          "rmse": 0.4715665372649076,
+          "coverage": 0.9387755102040816,
+          "meanCiLength": 1.5496445304276991
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 34,
+          "bias": 0.07913870842256764,
+          "rmse": 0.7484320910062281,
+          "coverage": 0.6938775510204082,
+          "meanCiLength": 1.5809627922400908
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": -0.03540745461478025,
+          "rmse": 0.7567258831816323,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 1.9084833307291917
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.1782514249544689,
+          "rmse": 0.7006604510305963,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.7386256193574896
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": -0.18720129376884243,
+          "rmse": 0.7765488627441608,
+          "coverage": 0.3673469387755102,
+          "meanCiLength": 0.9984009168053767
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.013607737168930498,
+          "rmse": 0.6609576274778907,
+          "coverage": 1,
+          "meanCiLength": 9.149697491834736
+        }
+      }
+    },
+    {
+      "id": "noise2.5--D03",
+      "settingId": "noise2.5",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 144,
+          "bias": 0.05881295500121143,
+          "rmse": 0.3051627533734962,
+          "coverage": 0.9795918367346939,
+          "meanCiLength": 1.6025442285970055
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 35,
+          "bias": 0.05589145180093581,
+          "rmse": 0.9230071513961469,
+          "coverage": 0.7142857142857143,
+          "meanCiLength": 1.5691749649081983
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.32729221393932784,
+          "rmse": 1.2552614470365393,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 3.4161386961847864
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.5778645086403689,
+          "rmse": 1.166388417606195,
+          "coverage": 0.8571428571428571,
+          "meanCiLength": 3.2742743930442977
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": -0.704569060680177,
+          "rmse": 1.161982218916379,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 3.0317850903121335
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.011245152910864496,
+          "rmse": 0.5194645346583432,
+          "coverage": 1,
+          "meanCiLength": 15.077721419495752
+        }
+      }
+    },
+    {
+      "id": "noise2.5--D04",
+      "settingId": "noise2.5",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 140,
+          "bias": 0.06165289751396246,
+          "rmse": 0.5578240930787597,
+          "coverage": 0.9523809523809523,
+          "meanCiLength": 2.1531598092291224
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.16738381958554824,
+          "rmse": 0.7897743837204588,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 2.043977013041144
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.0344107899063739,
+          "rmse": 0.8915192252030341,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 3.0478100293613957
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.23734373592470326,
+          "rmse": 0.9178692455725419,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 2.758666094148113
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 35,
+          "bias": 0.22856450326078354,
+          "rmse": 1.0347034994261344,
+          "coverage": 0.7142857142857143,
+          "meanCiLength": 2.119801362786746
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.21866567487061947,
+          "rmse": 0.6397464354861041,
+          "coverage": 1,
+          "meanCiLength": 15.117904249185251
+        }
+      }
+    },
+    {
+      "id": "noise2.5--D05",
+      "settingId": "noise2.5",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 159,
+          "bias": 0.10797541162127969,
+          "rmse": 0.30207331456379843,
+          "coverage": 1,
+          "meanCiLength": 1.3965255123264384
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.0030019919339424016,
+          "rmse": 0.6503362077477822,
+          "coverage": 0.8113207547169812,
+          "meanCiLength": 1.8558943390949851
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.1791876814599834,
+          "rmse": 1.015156216888714,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 2.7618659507178642
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 44,
+          "bias": -0.3076057887934851,
+          "rmse": 0.48966347726764475,
+          "coverage": 0.8301886792452831,
+          "meanCiLength": 2.5059462914723056
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 44,
+          "bias": -0.31134411640605836,
+          "rmse": 0.49312093862283424,
+          "coverage": 0.8301886792452831,
+          "meanCiLength": 1.9663864185743665
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.08970980857915135,
+          "rmse": 0.4827664753930442,
+          "coverage": 1,
+          "meanCiLength": 14.02880342942254
+        }
+      }
+    },
+    {
+      "id": "noise2.5--D08",
+      "settingId": "noise2.5",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 139,
+          "bias": 0.2579882012914717,
+          "rmse": 0.6919868826758746,
+          "coverage": 0.9455782312925171,
+          "meanCiLength": 2.472458855838192
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.0919408233426704,
+          "rmse": 1.0104435506267244,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 2.600058347931004
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.06513554328950669,
+          "rmse": 1.091250013370572,
+          "coverage": 0.9183673469387755,
+          "meanCiLength": 2.9357426498445376
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.21278346638402992,
+          "rmse": 0.8236408390321329,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 2.680712903245561
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 31,
+          "bias": -0.23499233851740173,
+          "rmse": 0.9380444121344653,
+          "coverage": 0.6326530612244898,
+          "meanCiLength": 1.5674042481221067
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.06729535538972473,
+          "rmse": 0.7820787083513933,
+          "coverage": 1,
+          "meanCiLength": 14.955104739118577
+        }
+      }
+    },
+    {
+      "id": "noise4--D03",
+      "settingId": "noise4",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 145,
+          "bias": 0.0181605769254236,
+          "rmse": 0.5440510947324808,
+          "coverage": 0.9863945578231292,
+          "meanCiLength": 2.7735600987897526
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": 0.048225990648408684,
+          "rmse": 1.0548128476890053,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 2.3968660034530376
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.3229962417140886,
+          "rmse": 1.7969561625429242,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 5.1943903069392405
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.8060020365483583,
+          "rmse": 1.2878954331151373,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 4.8394517138381765
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": -0.8273307570595807,
+          "rmse": 1.2273029256728887,
+          "coverage": 0.8571428571428571,
+          "meanCiLength": 4.5134854673651255
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.07036393017397666,
+          "rmse": 0.7128644556343159,
+          "coverage": 1,
+          "meanCiLength": 23.28645393513569
+        }
+      }
+    },
+    {
+      "id": "noise4--D04",
+      "settingId": "noise4",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 144,
+          "bias": 0.021329230539161675,
+          "rmse": 0.8586524493535072,
+          "coverage": 0.9795918367346939,
+          "meanCiLength": 3.520722124750922
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": 0.23777949556000427,
+          "rmse": 1.0382991801038368,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 3.2205301209240185
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.14059309125017735,
+          "rmse": 1.3918373141730638,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 4.71359798453286
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": 0.3227922641275241,
+          "rmse": 1.1441881664575453,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 4.244680902398932
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 41,
+          "bias": 0.29726358143520554,
+          "rmse": 1.1974877091824532,
+          "coverage": 0.8367346938775511,
+          "meanCiLength": 3.1578312424908637
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.3459295623733095,
+          "rmse": 0.9497468211210077,
+          "coverage": 1,
+          "meanCiLength": 23.832715997019548
+        }
+      }
+    },
+    {
+      "id": "noise4--D05",
+      "settingId": "noise4",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 156,
+          "bias": 0.19482153431518273,
+          "rmse": 0.6287937812833586,
+          "coverage": 0.9811320754716981,
+          "meanCiLength": 2.5530912587477728
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": 0.0047889930178647774,
+          "rmse": 1.0397120136507543,
+          "coverage": 0.8113207547169812,
+          "meanCiLength": 2.966195102645879
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.25690264204395974,
+          "rmse": 1.6042627311927216,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 4.3532069042829615
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.36258087836487113,
+          "rmse": 0.6427373400002915,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 3.8986392725701
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.3627074628787221,
+          "rmse": 0.6753881501224803,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 3.0826104027686534
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.17952174630715811,
+          "rmse": 0.6522746686484845,
+          "coverage": 1,
+          "meanCiLength": 22.402715672309977
+        }
+      }
+    },
+    {
+      "id": "noise4--D08",
+      "settingId": "noise4",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 141,
+          "bias": 0.4623319276304551,
+          "rmse": 1.117308325872001,
+          "coverage": 0.9591836734693877,
+          "meanCiLength": 4.039077930253785
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.11238917969285124,
+          "rmse": 1.455912283276318,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 4.13685299883126
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.13074369951551243,
+          "rmse": 1.5869679207129128,
+          "coverage": 0.9183673469387755,
+          "meanCiLength": 4.561299857980445
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": -0.24993665341324567,
+          "rmse": 0.985253270696768,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 4.057879454384045
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": -0.2711530168882765,
+          "rmse": 1.0388291619778414,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 2.4813398085665717
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.19522902897184938,
+          "rmse": 0.9345264804359088,
+          "coverage": 1,
+          "meanCiLength": 23.718099766927445
+        }
+      }
+    },
+    {
+      "id": "extra5--D03",
+      "settingId": "extra5",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 146,
+          "bias": -0.02537561659136604,
+          "rmse": 0.3003707867201446,
+          "coverage": 0.9931972789115646,
+          "meanCiLength": 1.5174576261826809
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 24,
+          "bias": 0.017929128869633014,
+          "rmse": 0.8751404957976016,
+          "coverage": 0.4897959183673469,
+          "meanCiLength": 1.071517759924606
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.46289230714170543,
+          "rmse": 0.8830272893082961,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.843946743400091
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.37739075149896606,
+          "rmse": 0.8365125510245404,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.6343442703364415
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 8,
+          "bias": -0.8942924321512463,
+          "rmse": 1.0155915670117313,
+          "coverage": 0.16326530612244897,
+          "meanCiLength": 1.1335219491592474
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.036965364215551216,
+          "rmse": 0.3123639031369683,
+          "coverage": 1,
+          "meanCiLength": 7.560981110641063
+        }
+      }
+    },
+    {
+      "id": "extra5--D04",
+      "settingId": "extra5",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 127,
+          "bias": 0.15909909881977355,
+          "rmse": 0.553996885377933,
+          "coverage": 0.8639455782312925,
+          "meanCiLength": 1.586911078314392
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 34,
+          "bias": 0.06133437486903126,
+          "rmse": 0.635655412629478,
+          "coverage": 0.6938775510204082,
+          "meanCiLength": 1.2591008254402443
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": 0.02192445242277208,
+          "rmse": 0.5674455706052027,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.4336808206025866
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 37,
+          "bias": 0.07616818901553397,
+          "rmse": 0.5657724417966314,
+          "coverage": 0.7551020408163265,
+          "meanCiLength": 1.3000754622846118
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": 0.18914100067825904,
+          "rmse": 0.9467382387957333,
+          "coverage": 0.3673469387755102,
+          "meanCiLength": 0.8566519642649788
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.07701424491476469,
+          "rmse": 0.3202921066993523,
+          "coverage": 1,
+          "meanCiLength": 6.698177789478416
+        }
+      }
+    },
+    {
+      "id": "extra5--D05",
+      "settingId": "extra5",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 158,
+          "bias": -0.02116909735607651,
+          "rmse": 0.20771659680050997,
+          "coverage": 0.9937106918238994,
+          "meanCiLength": 1.0385053250382204
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": 0.005493416065132499,
+          "rmse": 0.34998180564157216,
+          "coverage": 0.7924528301886793,
+          "meanCiLength": 1.0218438420023268
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.021405167085682894,
+          "rmse": 0.38895214056156996,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 1.1191237559278777
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 44,
+          "bias": -0.11602803052596326,
+          "rmse": 0.3197374613007286,
+          "coverage": 0.8301886792452831,
+          "meanCiLength": 1.0283475180244388
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 31,
+          "bias": -0.2772288411324141,
+          "rmse": 0.35299518127914614,
+          "coverage": 0.5849056603773585,
+          "meanCiLength": 0.6269624358540365
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.03744511653015835,
+          "rmse": 0.2292503868821529,
+          "coverage": 1,
+          "meanCiLength": 5.695038544791237
+        }
+      }
+    },
+    {
+      "id": "extra5--D08",
+      "settingId": "extra5",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 145,
+          "bias": 0.04558025713770548,
+          "rmse": 0.3979534447231335,
+          "coverage": 0.9863945578231292,
+          "meanCiLength": 1.558050082857106
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 29,
+          "bias": 0.029909833362953095,
+          "rmse": 0.6736194001092037,
+          "coverage": 0.5918367346938775,
+          "meanCiLength": 1.317115115979264
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": -0.06986783647451555,
+          "rmse": 0.5563449126768756,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.3968517770533615
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": -0.08782477108000103,
+          "rmse": 0.5860167315185673,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.271116663447144
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 11,
+          "bias": -0.186110416280891,
+          "rmse": 0.7420193990454292,
+          "coverage": 0.22448979591836735,
+          "meanCiLength": 0.6592236859168933
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.0282748319056723,
+          "rmse": 0.553855555567281,
+          "coverage": 1,
+          "meanCiLength": 6.353981796961638
+        }
+      }
+    },
+    {
+      "id": "extra20--D03",
+      "settingId": "extra20",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 145,
+          "bias": -0.07563523187966581,
+          "rmse": 0.6598347761168326,
+          "coverage": 0.9863945578231292,
+          "meanCiLength": 3.4537964520570474
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": 0.010524635593464213,
+          "rmse": 0.9159080354776248,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.744856040743317
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.6239480890269372,
+          "rmse": 0.9957854220786311,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.8613976028415005
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 34,
+          "bias": -0.6229363617446634,
+          "rmse": 0.9639561873776475,
+          "coverage": 0.6938775510204082,
+          "meanCiLength": 1.627202319198725
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 1,
+          "bias": -1.0657005192880404,
+          "rmse": 1.146626188730993,
+          "coverage": 0.02040816326530612,
+          "meanCiLength": 0.9313508967599089
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.11077477905939782,
+          "rmse": 0.38747669901890586,
+          "coverage": 1,
+          "meanCiLength": 7.601018579636244
+        }
+      }
+    },
+    {
+      "id": "extra20--D04",
+      "settingId": "extra20",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 122,
+          "bias": 0.4535038301355939,
+          "rmse": 1.0346585548009748,
+          "coverage": 0.8299319727891157,
+          "meanCiLength": 2.7865991491038784
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": 0.1666239802571338,
+          "rmse": 0.7694228869934577,
+          "coverage": 0.8163265306122449,
+          "meanCiLength": 1.972495642632746
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 37,
+          "bias": 0.08461195365263248,
+          "rmse": 0.6585476388732114,
+          "coverage": 0.7551020408163265,
+          "meanCiLength": 1.4254754370522174
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": 0.16939349274495988,
+          "rmse": 0.7104742696568932,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.2831084523369956
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 10,
+          "bias": 0.29111682184974713,
+          "rmse": 1.0840675255333247,
+          "coverage": 0.20408163265306123,
+          "meanCiLength": 0.7372850025915635
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.1622950639794641,
+          "rmse": 0.5572537714140409,
+          "coverage": 1,
+          "meanCiLength": 6.512123831592782
+        }
+      }
+    },
+    {
+      "id": "extra20--D05",
+      "settingId": "extra20",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 158,
+          "bias": 0.018374648273178616,
+          "rmse": 0.37222542262742353,
+          "coverage": 0.9937106918238994,
+          "meanCiLength": 2.050561511479084
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 48,
+          "bias": 0.08781320252080331,
+          "rmse": 0.5156347741825236,
+          "coverage": 0.9056603773584906,
+          "meanCiLength": 1.5681541054142105
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 48,
+          "bias": 0.01113602948763803,
+          "rmse": 0.37216059406079033,
+          "coverage": 0.9056603773584906,
+          "meanCiLength": 1.0657818088085669
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 48,
+          "bias": -0.11608435570279944,
+          "rmse": 0.3129728543040233,
+          "coverage": 0.9056603773584906,
+          "meanCiLength": 0.9586742969723593
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 24,
+          "bias": -0.26982430717819983,
+          "rmse": 0.33427726195312446,
+          "coverage": 0.4528301886792453,
+          "meanCiLength": 0.5277330482970782
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.11782438902475692,
+          "rmse": 0.3716519328426543,
+          "coverage": 1,
+          "meanCiLength": 4.905177990490522
+        }
+      }
+    },
+    {
+      "id": "extra20--D08",
+      "settingId": "extra20",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 142,
+          "bias": 0.23357630016942393,
+          "rmse": 0.6011391439829246,
+          "coverage": 0.9659863945578231,
+          "meanCiLength": 2.521758103223682
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": 0.04377442837223372,
+          "rmse": 0.7783040198303606,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.810902138694199
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.06431715443626436,
+          "rmse": 0.5587166951976708,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.3349602266920233
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": -0.08623601825982556,
+          "rmse": 0.653475429589946,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.178588325815009
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 10,
+          "bias": -0.2106625974007125,
+          "rmse": 0.7941609906602063,
+          "coverage": 0.20408163265306123,
+          "meanCiLength": 0.6236856610974183
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.07827478865309445,
+          "rmse": 0.6325709157689157,
+          "coverage": 1,
+          "meanCiLength": 6.023355103867563
+        }
+      }
+    },
+    {
+      "id": "extra50--D03",
+      "settingId": "extra50",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 147,
+          "bias": -0.2980393116575196,
+          "rmse": 0.5821248363049609,
+          "coverage": 1,
+          "meanCiLength": 4.080900762252332
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.03235326120694737,
+          "rmse": 1.0112266473988811,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 2.7528602005160376
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": -0.7059801136871791,
+          "rmse": 1.0060469974757595,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.8344791302703378
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 30,
+          "bias": -0.6716913313488247,
+          "rmse": 0.9474862751451002,
+          "coverage": 0.6122448979591837,
+          "meanCiLength": 1.5520826238893655
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 0,
+          "bias": -1.0942574169769255,
+          "rmse": 1.1605962753892647,
+          "coverage": 0,
+          "meanCiLength": 0.8951113138940868
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.12364055517687304,
+          "rmse": 0.3968820251326875,
+          "coverage": 1,
+          "meanCiLength": 7.6947239625537085
+        }
+      }
+    },
+    {
+      "id": "extra50--D04",
+      "settingId": "extra50",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 117,
+          "bias": 0.5563428913276978,
+          "rmse": 1.1932977738352213,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 3.3859488239233086
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 48,
+          "bias": 0.15543527660909853,
+          "rmse": 0.8416901541703832,
+          "coverage": 0.9795918367346939,
+          "meanCiLength": 2.9384839252465955
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": 0.16609205543094124,
+          "rmse": 0.6429715357824526,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.4061944674145934
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 29,
+          "bias": 0.24736063517271817,
+          "rmse": 0.7483198862959474,
+          "coverage": 0.5918367346938775,
+          "meanCiLength": 1.2552058747408872
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 13,
+          "bias": 0.31894825112324543,
+          "rmse": 1.1177241044440676,
+          "coverage": 0.2653061224489796,
+          "meanCiLength": 0.6894379391782556
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.1616903821069143,
+          "rmse": 0.3957816073056068,
+          "coverage": 1,
+          "meanCiLength": 6.797326582540946
+        }
+      }
+    },
+    {
+      "id": "extra50--D05",
+      "settingId": "extra50",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 159,
+          "bias": 0.10399648651433815,
+          "rmse": 0.411055311413013,
+          "coverage": 1,
+          "meanCiLength": 2.607994365898318
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 47,
+          "bias": 0.11713191432489979,
+          "rmse": 0.7733324408690172,
+          "coverage": 0.8867924528301887,
+          "meanCiLength": 2.4204244437761657
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 47,
+          "bias": -0.03427273062662759,
+          "rmse": 0.34164355089636106,
+          "coverage": 0.8867924528301887,
+          "meanCiLength": 1.0220938379450735
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.14466106202804818,
+          "rmse": 0.3331809510523339,
+          "coverage": 0.8490566037735849,
+          "meanCiLength": 0.9291616207011535
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 18,
+          "bias": -0.29462925261237993,
+          "rmse": 0.3428972626186414,
+          "coverage": 0.33962264150943394,
+          "meanCiLength": 0.5062380247596511
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.05418898668349552,
+          "rmse": 0.2422427490973555,
+          "coverage": 1,
+          "meanCiLength": 5.733543618456747
+        }
+      }
+    },
+    {
+      "id": "extra50--D08",
+      "settingId": "extra50",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 132,
+          "bias": 0.2782343998823926,
+          "rmse": 0.875464571315176,
+          "coverage": 0.8979591836734694,
+          "meanCiLength": 2.8875960999352186
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 42,
+          "bias": 0.014819319929450386,
+          "rmse": 0.9060412043751717,
+          "coverage": 0.8571428571428571,
+          "meanCiLength": 2.7328898195031677
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 30,
+          "bias": -0.11690454173712901,
+          "rmse": 0.6057156151863677,
+          "coverage": 0.6122448979591837,
+          "meanCiLength": 1.267328476751299
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 27,
+          "bias": -0.14158357637077792,
+          "rmse": 0.7325798669615043,
+          "coverage": 0.5510204081632653,
+          "meanCiLength": 1.1312242051415449
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 9,
+          "bias": -0.23789725350594865,
+          "rmse": 0.8459546836965578,
+          "coverage": 0.1836734693877551,
+          "meanCiLength": 0.5910941270313091
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.018116807536456583,
+          "rmse": 0.5981069388055408,
+          "coverage": 1,
+          "meanCiLength": 6.44978105115711
+        }
+      }
+    },
+    {
+      "id": "small250--D03",
+      "settingId": "small250",
+      "mechanismId": "D03",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 147,
+          "bias": -0.027365223283232543,
+          "rmse": 0.17825660267246493,
+          "coverage": 1,
+          "meanCiLength": 0.7603683418714675
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 29,
+          "bias": 0.021415555233021053,
+          "rmse": 0.7737404470090721,
+          "coverage": 0.5918367346938775,
+          "meanCiLength": 1.0928916556646329
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 37,
+          "bias": -0.5648100083070315,
+          "rmse": 0.9274436449364123,
+          "coverage": 0.7551020408163265,
+          "meanCiLength": 1.9914482577302612
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.4302237547836418,
+          "rmse": 0.7967650245819832,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.8045202882582205
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 25,
+          "bias": -0.6646850509509424,
+          "rmse": 0.9204674917814123,
+          "coverage": 0.5102040816326531,
+          "meanCiLength": 1.6597994416043618
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.06824173709752901,
+          "rmse": 0.3121322847740223,
+          "coverage": 1,
+          "meanCiLength": 7.492077265032427
+        }
+      }
+    },
+    {
+      "id": "small250--D04",
+      "settingId": "small250",
+      "mechanismId": "D04",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 139,
+          "bias": 0.023373350442992116,
+          "rmse": 0.3156851944292072,
+          "coverage": 0.945578231292517,
+          "meanCiLength": 1.147624547681993
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 33,
+          "bias": 0.09685046420193545,
+          "rmse": 0.6000137805287917,
+          "coverage": 0.673469387755102,
+          "meanCiLength": 1.334305894678306
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 43,
+          "bias": 0.15279206116898622,
+          "rmse": 0.5416089535924342,
+          "coverage": 0.8775510204081632,
+          "meanCiLength": 1.6733526777501668
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 38,
+          "bias": 0.09503625182038619,
+          "rmse": 0.6091329735878118,
+          "coverage": 0.7755102040816326,
+          "meanCiLength": 1.4954669825122595
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 26,
+          "bias": 0.2626176059400301,
+          "rmse": 0.9099215134685071,
+          "coverage": 0.5306122448979592,
+          "meanCiLength": 1.1690861258579759
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.09101372806296718,
+          "rmse": 0.3655877450038619,
+          "coverage": 1,
+          "meanCiLength": 6.635206956452362
+        }
+      }
+    },
+    {
+      "id": "small250--D05",
+      "settingId": "small250",
+      "mechanismId": "D05",
+      "n": 53,
+      "results": {
+        "trained": {
+          "n": 159,
+          "succeeded": 159,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 3,
+          "hits": 151,
+          "bias": -0.011758856217628755,
+          "rmse": 0.1675478216266641,
+          "coverage": 0.949685534591195,
+          "meanCiLength": 0.6850011152736608
+        },
+        "linear": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 46,
+          "bias": -0.016465798751506628,
+          "rmse": 0.3169904501172809,
+          "coverage": 0.8679245283018868,
+          "meanCiLength": 1.0523309082014847
+        },
+        "rf": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": -0.006966712020819588,
+          "rmse": 0.4158853968711004,
+          "coverage": 0.9245283018867925,
+          "meanCiLength": 1.317790181528423
+        },
+        "xgb_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 47,
+          "bias": -0.16220639643593218,
+          "rmse": 0.33925953242337525,
+          "coverage": 0.8867924528301887,
+          "meanCiLength": 1.221412211416535
+        },
+        "catboost_td": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": -0.26005471558925114,
+          "rmse": 0.3820769174553678,
+          "coverage": 0.7358490566037735,
+          "meanCiLength": 0.9115301554006049
+        },
+        "official_v5": {
+          "n": 53,
+          "succeeded": 53,
+          "failed": 0,
+          "tableCount": 53,
+          "checkpointCount": 1,
+          "hits": 53,
+          "bias": -0.025363767887343902,
+          "rmse": 0.28539559312871504,
+          "coverage": 1,
+          "meanCiLength": 5.682850217700587
+        }
+      }
+    },
+    {
+      "id": "small250--D08",
+      "settingId": "small250",
+      "mechanismId": "D08",
+      "n": 49,
+      "results": {
+        "trained": {
+          "n": 147,
+          "succeeded": 147,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 3,
+          "hits": 136,
+          "bias": 0.1051593418600687,
+          "rmse": 0.41318433956361456,
+          "coverage": 0.9251700680272109,
+          "meanCiLength": 1.412873612729465
+        },
+        "linear": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 35,
+          "bias": 0.1532172647171909,
+          "rmse": 0.6890420676490283,
+          "coverage": 0.7142857142857143,
+          "meanCiLength": 1.4521412278796417
+        },
+        "rf": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 39,
+          "bias": 0.04272488656155663,
+          "rmse": 0.6583795179037326,
+          "coverage": 0.7959183673469388,
+          "meanCiLength": 1.4973734824996539
+        },
+        "xgb_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 36,
+          "bias": -0.05824576413865823,
+          "rmse": 0.7122951619568133,
+          "coverage": 0.7346938775510204,
+          "meanCiLength": 1.3301274201013527
+        },
+        "catboost_td": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 12,
+          "bias": -0.21475949024172078,
+          "rmse": 0.8327432491347606,
+          "coverage": 0.24489795918367346,
+          "meanCiLength": 0.7922171966578545
+        },
+        "official_v5": {
+          "n": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "tableCount": 49,
+          "checkpointCount": 1,
+          "hits": 49,
+          "bias": 0.09384057052457004,
+          "rmse": 0.6629001786500738,
+          "coverage": 1,
+          "meanCiLength": 6.315317213823565
+        }
+      }
+    }
+  ],
+  "pooledCases": [
+    {
+      "id": "base--all",
+      "settingId": "base",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 583,
+          "bias": 0.029823497718631048,
+          "rmse": 0.23205612276300194,
+          "coverage": 0.9716666666666667,
+          "meanCiLength": 0.8515400419407524
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 112,
+          "bias": 0.054630703315594976,
+          "rmse": 0.6112185590876266,
+          "coverage": 0.56,
+          "meanCiLength": 0.8827805545357081
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 164,
+          "bias": -0.12469473048594114,
+          "rmse": 0.6020043215149121,
+          "coverage": 0.82,
+          "meanCiLength": 1.464426989048557
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 161,
+          "bias": -0.11787729801737759,
+          "rmse": 0.5809117670939148,
+          "coverage": 0.805,
+          "meanCiLength": 1.3364579656630753
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 109,
+          "bias": -0.1870142277845839,
+          "rmse": 0.6943248737775131,
+          "coverage": 0.545,
+          "meanCiLength": 1.0689968680746387
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": 0.01807697815804784,
+          "rmse": 0.3574303504806303,
+          "coverage": 1,
+          "meanCiLength": 6.533331425194224
+        }
+      }
+    },
+    {
+      "id": "overlap10--all",
+      "settingId": "overlap10",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 581,
+          "bias": 0.02960527025640887,
+          "rmse": 0.22999307621174694,
+          "coverage": 0.9683333333333333,
+          "meanCiLength": 0.8840184819760422
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 115,
+          "bias": 0.029857400627042598,
+          "rmse": 0.6724543691580049,
+          "coverage": 0.575,
+          "meanCiLength": 0.9198158635313302
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 165,
+          "bias": -0.173571009713219,
+          "rmse": 0.6516242119948694,
+          "coverage": 0.825,
+          "meanCiLength": 1.4842701375609237
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 156,
+          "bias": -0.2203310737636598,
+          "rmse": 0.6660107425064173,
+          "coverage": 0.78,
+          "meanCiLength": 1.3751350707694363
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 103,
+          "bias": -0.29956257171544304,
+          "rmse": 0.7898064120732956,
+          "coverage": 0.515,
+          "meanCiLength": 1.0717917148813372
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.006716917358480863,
+          "rmse": 0.3796913836277804,
+          "coverage": 1,
+          "meanCiLength": 6.5270286583219965
+        }
+      }
+    },
+    {
+      "id": "overlap20--all",
+      "settingId": "overlap20",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 585,
+          "bias": 0.02390385622015478,
+          "rmse": 0.2305498817911376,
+          "coverage": 0.975,
+          "meanCiLength": 0.8961285595502704
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 117,
+          "bias": 0.012051022050681611,
+          "rmse": 0.7096401170101593,
+          "coverage": 0.585,
+          "meanCiLength": 0.9381946909912003
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 154,
+          "bias": -0.1734146916020764,
+          "rmse": 0.6971037086556685,
+          "coverage": 0.77,
+          "meanCiLength": 1.4805169065220711
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 152,
+          "bias": -0.23151553356309476,
+          "rmse": 0.7103337504858055,
+          "coverage": 0.76,
+          "meanCiLength": 1.3580111645974566
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 95,
+          "bias": -0.31469573523185274,
+          "rmse": 0.8193796638404239,
+          "coverage": 0.475,
+          "meanCiLength": 1.0548949914027645
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.017486478452087582,
+          "rmse": 0.3970846419809501,
+          "coverage": 1,
+          "meanCiLength": 6.524661500307723
+        }
+      }
+    },
+    {
+      "id": "overlap30--all",
+      "settingId": "overlap30",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 581,
+          "bias": 0.018835489369738913,
+          "rmse": 0.23234618348985406,
+          "coverage": 0.9683333333333333,
+          "meanCiLength": 0.9066768867538
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 112,
+          "bias": -0.0017285583995142147,
+          "rmse": 0.7385709648772167,
+          "coverage": 0.56,
+          "meanCiLength": 0.9445916492679409
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 145,
+          "bias": -0.2006824304464499,
+          "rmse": 0.7304557741721619,
+          "coverage": 0.725,
+          "meanCiLength": 1.467365142918037
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 145,
+          "bias": -0.2705653305653209,
+          "rmse": 0.7378603787252819,
+          "coverage": 0.725,
+          "meanCiLength": 1.3661652471044565
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 90,
+          "bias": -0.3390012212087127,
+          "rmse": 0.88767986412978,
+          "coverage": 0.45,
+          "meanCiLength": 1.051712660274934
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.032961713057150586,
+          "rmse": 0.39691577259229105,
+          "coverage": 1,
+          "meanCiLength": 6.5100818062898105
+        }
+      }
+    },
+    {
+      "id": "noise1.5--all",
+      "settingId": "noise1.5",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 585,
+          "bias": 0.05835228323482853,
+          "rmse": 0.312939306743611,
+          "coverage": 0.975,
+          "meanCiLength": 1.1599472262586157
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 138,
+          "bias": 0.06214783832410993,
+          "rmse": 0.6784826557494671,
+          "coverage": 0.69,
+          "meanCiLength": 1.2518631107636575
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 169,
+          "bias": -0.1292944426592774,
+          "rmse": 0.7463414376044797,
+          "coverage": 0.845,
+          "meanCiLength": 1.9681080376524298
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 164,
+          "bias": -0.16018447355634588,
+          "rmse": 0.7158823524351038,
+          "coverage": 0.82,
+          "meanCiLength": 1.8273119394925654
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 131,
+          "bias": -0.19751677535834777,
+          "rmse": 0.7705818768224714,
+          "coverage": 0.655,
+          "meanCiLength": 1.418161010014382
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": 0.023324459112930112,
+          "rmse": 0.45913943439876825,
+          "coverage": 1,
+          "meanCiLength": 9.206074402888396
+        }
+      }
+    },
+    {
+      "id": "noise2.5--all",
+      "settingId": "noise2.5",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 582,
+          "bias": 0.1213347272622673,
+          "rmse": 0.4908306146085288,
+          "coverage": 0.97,
+          "meanCiLength": 1.8959791697142645
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 158,
+          "bias": 0.0764324153461481,
+          "rmse": 0.8507440453586176,
+          "coverage": 0.79,
+          "meanCiLength": 2.014048529700856
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 177,
+          "bias": -0.15206017963502166,
+          "rmse": 1.070334387697736,
+          "coverage": 0.885,
+          "meanCiLength": 3.0348188639109606
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 169,
+          "bias": -0.21707507260969897,
+          "rmse": 0.8771915500839983,
+          "coverage": 0.845,
+          "meanCiLength": 2.798920847897464
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 149,
+          "bias": -0.2567004303521203,
+          "rmse": 0.9344095538219833,
+          "coverage": 0.745,
+          "meanCiLength": 2.1672451227213485
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": 0.010557566536182304,
+          "rmse": 0.6148166328833267,
+          "coverage": 1,
+          "meanCiLength": 14.77956185870787
+        }
+      }
+    },
+    {
+      "id": "noise4--all",
+      "settingId": "noise4",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 586,
+          "bias": 0.1745740316918083,
+          "rmse": 0.8161974507527728,
+          "coverage": 0.9766666666666667,
+          "meanCiLength": 3.2082424212478022
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 165,
+          "bias": 0.0988757762955439,
+          "rmse": 1.1586662078771284,
+          "coverage": 0.825,
+          "meanCiLength": 3.1758327373871955
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 177,
+          "bias": -0.21369079309919503,
+          "rmse": 1.6014925531454216,
+          "coverage": 0.885,
+          "meanCiLength": 4.6985754262508586
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 174,
+          "bias": -0.27570480709604045,
+          "rmse": 1.0365437612031987,
+          "coverage": 0.87,
+          "meanCiLength": 4.252932364533259
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 168,
+          "bias": -0.292416424828461,
+          "rmse": 1.0514924047578276,
+          "coverage": 0.84,
+          "meanCiLength": 3.3042926037472204
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.027890794980663446,
+          "rmse": 0.8198862401203705,
+          "coverage": 1,
+          "meanCiLength": 23.2918507294374
+        }
+      }
+    },
+    {
+      "id": "extra5--all",
+      "settingId": "extra5",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 576,
+          "bias": 0.038319605345337404,
+          "rmse": 0.3858915972285938,
+          "coverage": 0.96,
+          "meanCiLength": 1.4174965140369022
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 129,
+          "bias": 0.02820322284715637,
+          "rmse": 0.6559448245825598,
+          "coverage": 0.645,
+          "meanCiLength": 1.1644833749599246
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 163,
+          "bias": -0.13082711362010097,
+          "rmse": 0.6211656578980871,
+          "coverage": 0.815,
+          "meanCiLength": 1.441815233879617
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 155,
+          "bias": -0.12606402481242138,
+          "rmse": 0.6009092972478526,
+          "coverage": 0.775,
+          "meanCiLength": 1.3028685093131847
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 68,
+          "bias": -0.2918247955997899,
+          "rmse": 0.8001324265368427,
+          "coverage": 0.34,
+          "meanCiLength": 0.8152474573398939
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.007038313926074375,
+          "rmse": 0.37164667963933623,
+          "coverage": 1,
+          "meanCiLength": 6.5594046851545516
+        }
+      }
+    },
+    {
+      "id": "extra20--all",
+      "settingId": "extra20",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 567,
+          "bias": 0.1546732819066036,
+          "rmse": 0.7051782295393036,
+          "coverage": 0.945,
+          "meanCiLength": 2.690126458116186
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 160,
+          "bias": 0.07739664450260665,
+          "rmse": 0.7546116723550012,
+          "coverage": 0.8,
+          "meanCiLength": 1.7699830243419798
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 157,
+          "bias": -0.14494400818936534,
+          "rmse": 0.6799821512953005,
+          "coverage": 0.785,
+          "meanCiLength": 1.4147813296477767
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 148,
+          "bias": -0.16300818163982647,
+          "rmse": 0.6941945291067324,
+          "coverage": 0.74,
+          "meanCiLength": 1.255828967548604
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 45,
+          "bias": -0.3128887836377794,
+          "rmse": 0.8911619587514377,
+          "coverage": 0.225,
+          "meanCiLength": 0.701468040108704
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.03777831650615249,
+          "rmse": 0.4974968019548006,
+          "coverage": 1,
+          "meanCiLength": 6.233314058678652
+        }
+      }
+    },
+    {
+      "id": "extra50--all",
+      "settingId": "extra50",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 555,
+          "bias": 0.15901087391667945,
+          "rmse": 0.8165516668188108,
+          "coverage": 0.925,
+          "meanCiLength": 3.2279577000602147
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 173,
+          "bias": 0.06482578445234083,
+          "rmse": 0.8852710480084282,
+          "coverage": 0.865,
+          "meanCiLength": 2.705349794190805
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 148,
+          "bias": -0.1699964606144312,
+          "rmse": 0.6856218365450292,
+          "coverage": 0.74,
+          "meanCiLength": 1.3753153752923208
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 131,
+          "bias": -0.17698417821141946,
+          "rmse": 0.7197514416620859,
+          "coverage": 0.655,
+          "meanCiLength": 1.2111634419098962
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 40,
+          "bias": -0.32631232468538973,
+          "rmse": 0.9179222264638616,
+          "coverage": 0.2,
+          "meanCiLength": 0.6671857046867021
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": -0.009476491719698067,
+          "rmse": 0.4244569968223469,
+          "coverage": 1,
+          "meanCiLength": 6.65013779997272
+        }
+      }
+    },
+    {
+      "id": "small250--all",
+      "settingId": "small250",
+      "mechanismId": "all",
+      "n": 200,
+      "results": {
+        "trained": {
+          "n": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 3,
+          "hits": 573,
+          "bias": 0.021669933012186306,
+          "rmse": 0.286293272895541,
+          "coverage": 0.955,
+          "meanCiLength": 0.9951375886068369
+        },
+        "linear": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 143,
+          "bias": 0.06214996794812686,
+          "rmse": 0.6146772148052064,
+          "coverage": 0.715,
+          "meanCiLength": 1.2293056913379257
+        },
+        "rf": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 168,
+          "bias": -0.09232297852675693,
+          "rmse": 0.6592713315880002,
+          "coverage": 0.84,
+          "meanCiLength": 1.6139471305101523
+        },
+        "xgb_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 157,
+          "bias": -0.13937584549549092,
+          "rmse": 0.6334390057818419,
+          "coverage": 0.785,
+          "meanCiLength": 1.458052335288981
+        },
+        "catboost_td": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 102,
+          "bias": -0.22003709876804667,
+          "rmse": 0.7867730045128097,
+          "coverage": 0.51,
+          "meanCiLength": 1.1287256683906073
+        },
+        "official_v5": {
+          "n": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "tableCount": 200,
+          "checkpointCount": 1,
+          "hits": 200,
+          "bias": 0.021848679074905876,
+          "rmse": 0.43111626634079153,
+          "coverage": 1,
+          "meanCiLength": 6.514392659341202
+        }
+      }
+    }
+  ],
+  "paired": [
+    {
+      "method": "trained",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": -0.002063046551254999,
+      "deltaCoveragePp": -0.33333333333334103,
+      "deltaMeanWidth": 0.03247844003528977
+    },
+    {
+      "method": "linear",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.06123581007037837,
+      "deltaCoveragePp": 1.4999999999999902,
+      "deltaMeanWidth": 0.03703530899562202
+    },
+    {
+      "method": "rf",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.049619890479957296,
+      "deltaCoveragePp": 0.5000000000000004,
+      "deltaMeanWidth": 0.019843148512366682
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.08509897541250255,
+      "deltaCoveragePp": -2.500000000000002,
+      "deltaMeanWidth": 0.03867710510636102
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.09548153829578254,
+      "deltaCoveragePp": -3.0000000000000027,
+      "deltaMeanWidth": 0.0027948468066985033
+    },
+    {
+      "method": "official_v5",
+      "scenario": "overlap10",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.022261033147150056,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": -0.00630276687222775
+    },
+    {
+      "method": "trained",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": -0.001506240971864331,
+      "deltaCoveragePp": 0.33333333333332993,
+      "deltaMeanWidth": 0.044588517609517986
+    },
+    {
+      "method": "linear",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.09842155792253271,
+      "deltaCoveragePp": 2.499999999999991,
+      "deltaMeanWidth": 0.0554141364554922
+    },
+    {
+      "method": "rf",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.09509938714075639,
+      "deltaCoveragePp": -4.999999999999993,
+      "deltaMeanWidth": 0.01608991747351407
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.1294219833918907,
+      "deltaCoveragePp": -4.5000000000000036,
+      "deltaMeanWidth": 0.021553198934381346
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.12505479006291087,
+      "deltaCoveragePp": -7.000000000000006,
+      "deltaMeanWidth": -0.014101876671874125
+    },
+    {
+      "method": "official_v5",
+      "scenario": "overlap20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.039654291500319794,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": -0.00866992488650098
+    },
+    {
+      "method": "trained",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.0002900607268521149,
+      "deltaCoveragePp": -0.33333333333334103,
+      "deltaMeanWidth": 0.05513684481304759
+    },
+    {
+      "method": "linear",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.12735240578959017,
+      "deltaCoveragePp": 0.0,
+      "deltaMeanWidth": 0.061811094732232785
+    },
+    {
+      "method": "rf",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.12845145265724978,
+      "deltaCoveragePp": -9.499999999999996,
+      "deltaMeanWidth": 0.0029381538694799314
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.15694861163136709,
+      "deltaCoveragePp": -8.000000000000007,
+      "deltaMeanWidth": 0.02970728144138124
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.1933549903522669,
+      "deltaCoveragePp": -9.500000000000004,
+      "deltaMeanWidth": -0.01728420779970463
+    },
+    {
+      "method": "official_v5",
+      "scenario": "overlap30",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.03948542211166073,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": -0.023249618904413794
+    },
+    {
+      "method": "trained",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.08088318398060904,
+      "deltaCoveragePp": 0.33333333333332993,
+      "deltaMeanWidth": 0.3084071843178633
+    },
+    {
+      "method": "linear",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.06726409666184052,
+      "deltaCoveragePp": 12.99999999999999,
+      "deltaMeanWidth": 0.3690825562279494
+    },
+    {
+      "method": "rf",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.14433711608956756,
+      "deltaCoveragePp": 2.500000000000002,
+      "deltaMeanWidth": 0.5036810486038727
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.134970585341189,
+      "deltaCoveragePp": 1.4999999999999902,
+      "deltaMeanWidth": 0.49085397382949014
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.0762570030449583,
+      "deltaCoveragePp": 10.999999999999998,
+      "deltaMeanWidth": 0.3491641419397433
+    },
+    {
+      "method": "official_v5",
+      "scenario": "noise1.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.10170908391813793,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": 2.6727429776941714
+    },
+    {
+      "method": "trained",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.2587744918455268,
+      "deltaCoveragePp": -0.16666666666667052,
+      "deltaMeanWidth": 1.044439127773512
+    },
+    {
+      "method": "linear",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.23952548627099102,
+      "deltaCoveragePp": 23.0,
+      "deltaMeanWidth": 1.1312679751651478
+    },
+    {
+      "method": "rf",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.4683300661828239,
+      "deltaCoveragePp": 6.500000000000005,
+      "deltaMeanWidth": 1.5703918748624035
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.2962797829900835,
+      "deltaCoveragePp": 3.9999999999999925,
+      "deltaMeanWidth": 1.4624628822343888
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.24008468004447026,
+      "deltaCoveragePp": 19.999999999999996,
+      "deltaMeanWidth": 1.0982482546467098
+    },
+    {
+      "method": "official_v5",
+      "scenario": "noise2.5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.25738628240269634,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": 8.246230433513645
+    },
+    {
+      "method": "trained",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.5841413279897709,
+      "deltaCoveragePp": 0.5000000000000004,
+      "deltaMeanWidth": 2.35670237930705
+    },
+    {
+      "method": "linear",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.5474476487895018,
+      "deltaCoveragePp": 26.49999999999999,
+      "deltaMeanWidth": 2.293052182851487
+    },
+    {
+      "method": "rf",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.9994882316305095,
+      "deltaCoveragePp": 6.500000000000005,
+      "deltaMeanWidth": 3.2341484372023013
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.4556319941092839,
+      "deltaCoveragePp": 6.499999999999995,
+      "deltaMeanWidth": 2.916474398870184
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.3571675309803145,
+      "deltaCoveragePp": 29.499999999999993,
+      "deltaMeanWidth": 2.2352957356725818
+    },
+    {
+      "method": "official_v5",
+      "scenario": "noise4",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.46245588963974016,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": 16.758519304243176
+    },
+    {
+      "method": "trained",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.15383547446559184,
+      "deltaCoveragePp": -1.1666666666666714,
+      "deltaMeanWidth": 0.5659564720961499
+    },
+    {
+      "method": "linear",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.04472626549493319,
+      "deltaCoveragePp": 8.499999999999996,
+      "deltaMeanWidth": 0.28170282042421646
+    },
+    {
+      "method": "rf",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.019161336383174965,
+      "deltaCoveragePp": -0.5000000000000004,
+      "deltaMeanWidth": -0.022611755168939984
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.019997530153937793,
+      "deltaCoveragePp": -3.0000000000000027,
+      "deltaMeanWidth": -0.033589456349890634
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.10580755275932963,
+      "deltaCoveragePp": -20.5,
+      "deltaMeanWidth": -0.2537494107347448
+    },
+    {
+      "method": "official_v5",
+      "scenario": "extra5",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.01421632915870591,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": 0.026073259960327277
+    },
+    {
+      "method": "trained",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.47312210677630173,
+      "deltaCoveragePp": -2.6666666666666727,
+      "deltaMeanWidth": 1.8385864161754337
+    },
+    {
+      "method": "linear",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.14339311326737458,
+      "deltaCoveragePp": 24.0,
+      "deltaMeanWidth": 0.8872024698062717
+    },
+    {
+      "method": "rf",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.07797782978038836,
+      "deltaCoveragePp": -3.499999999999992,
+      "deltaMeanWidth": -0.04964565940078036
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.11328276201281762,
+      "deltaCoveragePp": -6.500000000000005,
+      "deltaMeanWidth": -0.08062899811447122
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.1968370849739246,
+      "deltaCoveragePp": -32.00000000000001,
+      "deltaMeanWidth": -0.36752882796593467
+    },
+    {
+      "method": "official_v5",
+      "scenario": "extra20",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.1400664514741703,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": -0.3000173665155721
+    },
+    {
+      "method": "trained",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.5844955440558088,
+      "deltaCoveragePp": -4.666666666666663,
+      "deltaMeanWidth": 2.376417658119462
+    },
+    {
+      "method": "linear",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.2740524889208016,
+      "deltaCoveragePp": 30.499999999999993,
+      "deltaMeanWidth": 1.822569239655097
+    },
+    {
+      "method": "rf",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.08361751503011705,
+      "deltaCoveragePp": -7.9999999999999964,
+      "deltaMeanWidth": -0.08911161375623622
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.13883967456817115,
+      "deltaCoveragePp": -15.000000000000002,
+      "deltaMeanWidth": -0.12529452375317907
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.2235973526863485,
+      "deltaCoveragePp": -34.5,
+      "deltaMeanWidth": -0.40181116338793654
+    },
+    {
+      "method": "official_v5",
+      "scenario": "extra50",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.06702664634171657,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": 0.11680637477849576
+    },
+    {
+      "method": "trained",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 3,
+      "pairedEvaluations": 600,
+      "deltaRmse": 0.054237150132539075,
+      "deltaCoveragePp": -1.6666666666666718,
+      "deltaMeanWidth": 0.14359754666608449
+    },
+    {
+      "method": "linear",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.0034586557175798616,
+      "deltaCoveragePp": 15.499999999999991,
+      "deltaMeanWidth": 0.3465251368022175
+    },
+    {
+      "method": "rf",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.0572670100730881,
+      "deltaCoveragePp": 2.0000000000000018,
+      "deltaMeanWidth": 0.1495201414615952
+    },
+    {
+      "method": "xgb_td",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.05252723868792708,
+      "deltaCoveragePp": -2.0000000000000018,
+      "deltaMeanWidth": 0.12159436962590564
+    },
+    {
+      "method": "catboost_td",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.09244813073529667,
+      "deltaCoveragePp": -3.500000000000003,
+      "deltaMeanWidth": 0.05972880031596861
+    },
+    {
+      "method": "official_v5",
+      "scenario": "small250",
+      "paired": 200,
+      "checkpointCount": 1,
+      "pairedEvaluations": 200,
+      "deltaRmse": 0.07368591586016121,
+      "deltaCoveragePp": 0,
+      "deltaMeanWidth": -0.018938765853022232
+    }
+  ]
+}
