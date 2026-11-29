@@ -10,7 +10,9 @@
  const num=value=>numeric(value)?(value<0?'−':'')+Math.abs(value).toFixed(4):'—';
  const coverage=metric=>metric&&numeric(metric.coverage)&&Number.isInteger(metric.hits)&&Number.isInteger(metric.n)?`${(100*metric.coverage).toFixed(1)}% <span class="stress-count">(${metric.hits}/${metric.n})</span>`:'—';
  const td=(metric,key)=>key==='coverage'?coverage(metric):num(metric?.[key]);
- let domain='ate', suiteId=null, rows=[], data=null, error=false, pending=true;
+ let domain='ate', suiteId=null, rows=[], data=null, error=false, pending=false;
+ const dataFiles={mediation:'data/mediation-stress.json',did_sc:'data/did-stress.json'};
+ const loadedData=Object.create(null);
  let selected='test', selectedMechanism='reference', expanded=null, openCase=null;
  const allowedSources={'MediPFN':'medipfn','Linear':'linear','RF + bootstrap':'random-forest','XGB-TD':'xgboost','CatBoost-TD':'catboost'};
  function identity(row){
@@ -23,6 +25,10 @@
   if(row.method==='XGB-TD')return 'XGBoost';
   if(row.method==='CatBoost-TD')return 'CatBoost';
   return row.method;
+ }
+ function methodEntries(){
+  if(domain==='did_sc'&&data)return data.methods.map(method=>({id:method.id,label:method.label}));
+  return rows.map(row=>({id:identity(row),label:name(row)}));
  }
  function render(){
   const active=selected==='stress';
@@ -37,39 +43,47 @@
    document.getElementById('coming-soon').hidden=true;
   }
   if(!active)return;
-  const title=domain==='mediation'?'Mediation stress test':'Stress test';
+  const supported=Object.prototype.hasOwnProperty.call(dataFiles,domain);
+  const title=domain==='mediation'?'Mediation stress test':domain==='did_sc'?'DiD stress test':'Stress test';
   let description='No stress-test results have been reported for this domain.';
-  if(domain==='mediation'&&pending)description='Loading stress-test results…';
-  else if(domain==='mediation'&&error)description='Stress-test results are temporarily unavailable.';
-  else if(domain==='mediation'&&data)description='';
-  const extra=domain==='mediation'&&data?`<p>${esc(data.suite.summaryNote)}</p>`:'';
-  const body=rows.length?rows.map((row,index)=>{
-   const id=identity(row),metric=data&&id?data.summary[id]:null;
+  if(supported&&pending)description='Loading stress-test results…';
+  else if(supported&&error)description='Stress-test results are temporarily unavailable.';
+  else if(supported&&data)description='';
+  const extra=supported&&data?`<p>${esc(data.suite.summaryNote)}</p>`:'';
+  const entries=methodEntries();
+  const body=entries.length?entries.map(entry=>{
+   const id=entry.id,metric=data&&id?data.summary[id]:null;
    const open=metric&&expanded===id;
-   const method=metric?`<button class="stress-method-button" data-stress-method="${esc(id)}" aria-expanded="${open}">${esc(name(row))}<span aria-hidden="true">${open?'⌃':'⌄'}</span></button>`:esc(name(row));
+   const method=metric?`<button class="stress-method-button" data-stress-method="${esc(id)}" aria-expanded="${open}">${esc(entry.label)}<span aria-hidden="true">${open?'⌃':'⌄'}</span></button>`:esc(entry.label);
    const detail=open?methodDetail(id):'';
    return `<tr><th scope="row">${method}</th><td>${td(metric,'bias')}</td><td>${td(metric,'rmse')}</td><td>${td(metric,'coverage')}</td><td>${td(metric,'meanCiLength')}</td><td>${metric?esc(metric.n):'—'}</td></tr>${detail}`;
   }).join(''):'<tr><td class="stress-empty" colspan="6">No methods available —</td></tr>';
-  host.innerHTML=`<div class="stress-intro"><div><span class="stress-eyebrow">EXPLORATORY RESULTS</span><h2>${esc(title)}</h2>${description?`<p>${esc(description)}</p>`:''}${extra}</div>${domain==='mediation'&&data?`<span class="stress-suite-count">${esc(data.suite.totalTables)} tables · ${esc(data.suite.caseCount)} cases</span>`:''}</div><div class="stress-table-wrap" role="region" tabindex="0" aria-label="Stress test summary"><table class="stress-table"><caption class="sr-only">Stress test summary by method</caption><thead><tr><th scope="col">Method</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${body}</tbody></table></div><p class="stress-note">— Not reported. Select a method to explore the settings and cases.</p>`;
+  host.innerHTML=`<div class="stress-intro"><div><span class="stress-eyebrow">EXPLORATORY RESULTS</span><h2>${esc(title)}</h2>${description?`<p>${esc(description)}</p>`:''}${extra}</div>${supported&&data?`<span class="stress-suite-count">${esc(data.suite.totalTables)} tables · ${esc(data.suite.caseCount)} cases</span>`:''}</div><div class="stress-table-wrap" role="region" tabindex="0" aria-label="Stress test summary"><table class="stress-table"><caption class="sr-only">Stress test summary by method</caption><thead><tr><th scope="col">Method</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${body}</tbody></table></div><p class="stress-note">— Not reported. Select a method to explore the settings and cases.</p>${domain==='did_sc'&&data?'<p class="stress-note"><a href="did/StatArena_DiD_Stress_Test_Results.pdf">Download the DiD stress-test report (PDF)</a></p>':''}`;
  }
  function methodDetail(id){
   const method=data.methods.find(m=>m.id===id);if(!method)return '';
-  const options=data.mechanisms.map(m=>`<option value="${esc(m.id)}"${m.id===selectedMechanism?' selected':''}>${esc(m.label)}</option>`).join('');
-  const mechanism=data.mechanisms.find(m=>m.id===selectedMechanism);
+  const mechanisms=domain==='did_sc'?[{id:'all',label:'All 13 DGP families',description:'Pooled results across all 200 prior draws per setting. Family-specific views contain 10–27 draws per setting.'},...data.mechanisms]:data.mechanisms;
+  const options=mechanisms.map(m=>`<option value="${esc(m.id)}"${m.id===selectedMechanism?' selected':''}>${esc(m.label)}</option>`).join('');
+  const mechanism=mechanisms.find(m=>m.id===selectedMechanism);
   const caseRows=data.settings.map(setting=>{
-   const item=data.cases.find(c=>c.settingId===setting.id&&c.mechanismId===selectedMechanism);
+   const item=(selectedMechanism==='all'?data.pooledCases:data.cases).find(c=>c.settingId===setting.id&&c.mechanismId===selectedMechanism);
    if(!item)return '';
    const metric=item.results[id],isOpen=openCase===item.id;
    return `<tr><th scope="row"><button type="button" class="stress-case-button" data-stress-case="${esc(item.id)}" aria-expanded="${isOpen}">${esc(setting.label)} <span aria-hidden="true">${isOpen?'⌃':'↗'}</span></button></th><td>${td(metric,'bias')}</td><td>${td(metric,'rmse')}</td><td>${td(metric,'coverage')}</td><td>${td(metric,'meanCiLength')}</td><td>${esc(item.n)}</td></tr>${isOpen?caseDetail(item,setting,mechanism):''}`;
   }).join('');
-  return `<tr class="stress-detail-row"><td colspan="6"><div class="stress-method-detail"><div class="stress-detail-heading"><div><h3>${esc(method.label)} · settings</h3><p>Choose a mechanism, then open a setting to compare all methods in that case.</p></div><label>Mechanism <select class="stress-mechanism" aria-label="Select mechanism">${options}</select></label></div><p class="stress-mechanism-description">${esc(mechanism?.description||'')}</p><div class="stress-table-wrap"><table class="stress-table stress-cases-table"><thead><tr><th scope="col">Setting</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${caseRows}</tbody></table></div></div></td></tr>`;
+  const paired=selectedMechanism==='all'?(data.paired?.filter(item=>item.method===id)||[]):[];
+  const pairedRows=paired.map(item=>{const setting=data.settings.find(s=>s.id===item.scenario);return `<tr><th scope="row">${esc(setting?.label||item.scenario)}</th><td>${num(item.deltaRmse)}</td><td>${(item.deltaCoveragePp<0?'−':'')+Math.abs(item.deltaCoveragePp).toFixed(1)} pp</td><td>${num(item.deltaMeanWidth)}</td><td>${esc(item.paired)}/200</td></tr>`;}).join('');
+  const pairedBlock=paired.length?`<div class="stress-detail-heading"><h3 class="stress-paired-heading">Paired change from the original setting</h3></div><p class="stress-mechanism-description">Changes are computed on the same prior-draw IDs. Positive RMSE and interval-width values indicate an increase; coverage is shown in percentage points.</p><div class="stress-table-wrap"><table class="stress-table stress-cases-table"><thead><tr><th scope="col">Setting</th><th scope="col">Δ RMSE</th><th scope="col">Δ coverage</th><th scope="col">Δ mean CI length</th><th scope="col">Paired</th></tr></thead><tbody>${pairedRows}</tbody></table></div>`:'';
+  const methodNote=domain==='did_sc'?`${esc(method.estimator)}. ${esc(method.interval)}. `:'';
+  return `<tr class="stress-detail-row"><td colspan="6"><div class="stress-method-detail"><div class="stress-detail-heading"><div><h3>${esc(method.label)} · settings</h3><p>${methodNote}Choose a mechanism, then open a setting to compare all methods in that case.</p></div><label>Mechanism <select class="stress-mechanism" aria-label="Select mechanism">${options}</select></label></div><p class="stress-mechanism-description">${esc(mechanism?.description||'')}</p><div class="stress-table-wrap"><table class="stress-table stress-cases-table"><thead><tr><th scope="col">Setting</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${caseRows}</tbody></table></div>${pairedBlock}</div></td></tr>`;
  }
  function caseDetail(item,setting,mechanism){
   const rows=data.methods.map(method=>{
    const metric=item.results[method.id];
    return `<tr><th scope="row">${esc(method.label)}</th><td>${td(metric,'bias')}</td><td>${td(metric,'rmse')}</td><td>${td(metric,'coverage')}</td><td>${td(metric,'meanCiLength')}</td><td>${esc(item.n)}</td></tr>`;
   }).join('');
-  return `<tr class="stress-case-detail-row"><td colspan="6"><div class="stress-case-detail"><h4>${esc(setting.label)} · ${esc(mechanism.label)}</h4><p>${esc(setting.description)} ${esc(mechanism.description)}</p><p>Target: ${esc(data.suite.target)} · True NIE: ${num(data.suite.truth)} · Sample size: ${esc(setting.sampleSize)} · ${esc(item.n)} simulated tables</p><div class="stress-table-wrap"><table class="stress-table stress-comparison-table"><thead><tr><th scope="col">Method</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${rows}</tbody></table></div>${caseDocumentation(item.documentation)}</div></td></tr>`;
+  const truth=domain==='did_sc'?'Population ATT is specific to each parameter draw and assignment condition':`True NIE: ${num(data.suite.truth)}`;
+  return `<tr class="stress-case-detail-row"><td colspan="6"><div class="stress-case-detail"><h4>${esc(setting.label)} · ${esc(mechanism.label)}</h4><p>${esc(setting.description)} ${esc(mechanism.description)}</p><p>Target: ${esc(data.suite.target)} · ${esc(truth)} · Sample size: ${esc(setting.sampleSize)} · ${esc(item.n)} simulated tables</p><div class="stress-table-wrap"><table class="stress-table stress-comparison-table"><thead><tr><th scope="col">Method</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${rows}</tbody></table></div>${caseDocumentation(item.documentation)}</div></td></tr>`;
  }
  function caseDocumentation(doc){
   if(!doc||!Array.isArray(doc.equations)||!Array.isArray(doc.variables)||!doc.dag)return '';
@@ -119,19 +133,30 @@
  });
  document.addEventListener('arena:domain-render',event=>{
   const info=event.detail;
-  if(domain!==info.domain){expanded=null;openCase=null;selectedMechanism='reference';}
-  domain=info.domain;suiteId=info.suiteId;rows=info.rows||[];
+  if(domain!==info.domain){expanded=null;openCase=null;selectedMechanism=info.domain==='did_sc'?'all':'reference';}
+  domain=info.domain;suiteId=info.suiteId;rows=info.rows||[];data=loadedData[domain]||null;
+  loadData(domain);
   render();
  });
  const params=new URLSearchParams(location.hash.slice(1));
  domain=params.get('domain')||'ate';
+ if(domain==='did_sc')selectedMechanism='all';
  if(params.get('view')==='stress')selected='stress';
  const initial=suites().find(s=>s.domain===domain);suiteId=initial?.id||null;rows=initial?.rows||[];
+ data=loadedData[domain]||null;
  render();
- fetch('data/mediation-stress.json',{cache:'no-cache'}).then(response=>{
-  if(!response.ok)throw Error('Stress test data request failed');return response.json();
- }).then(result=>{
-  if(result?.schemaVersion!==1||!Array.isArray(result.cases)||!Array.isArray(result.methods)||!Array.isArray(result.settings)||!Array.isArray(result.mechanisms))throw Error('Invalid stress test data');
-  data=result;pending=false;render();
- }).catch(err=>{pending=false;error=true;console.error(err);render();});
+ function loadData(target){
+  const file=dataFiles[target];
+  if(!file){data=null;pending=false;error=false;return;}
+  if(loadedData[target]){data=loadedData[target];pending=false;error=false;return;}
+  pending=true;error=false;data=null;render();
+  fetch(file,{cache:'no-cache'}).then(response=>{
+   if(!response.ok)throw Error('Stress test data request failed');return response.json();
+  }).then(result=>{
+   if(result?.schemaVersion!==1||!Array.isArray(result.cases)||!Array.isArray(result.methods)||!Array.isArray(result.settings)||!Array.isArray(result.mechanisms))throw Error('Invalid stress test data');
+   loadedData[target]=result;
+   if(domain===target){data=result;pending=false;error=false;render();}
+  }).catch(err=>{if(domain===target){pending=false;error=true;console.error(err);render();}});
+ }
+ loadData(domain);
 })();
