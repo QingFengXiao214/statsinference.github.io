@@ -33,6 +33,13 @@
    report:'did/StatArena_DiD_Stress_Test_Results.pdf',
    truthNote:'Population ATT is specific to each parameter draw and assignment condition'
   },
+  iv:{
+   title:'IV stress test',
+   file:'data/iv-stress.json',
+   report:'iv/IV_Stress_Test_2200_Tables_Revised.pdf',
+   coveragePrecision:2,
+   truthNote:'True LATE: 1'
+  },
   mediation:{
    leaderboardId:'mediation-fivefold-2026-11-16',
    title:'Mediation stress test',
@@ -140,7 +147,7 @@
    const metric=item.results[id],isOpen=openCase===item.id;
    return `<tr><th scope="row"><button type="button" class="stress-case-button" data-stress-case="${esc(item.id)}" aria-expanded="${isOpen}">${esc(setting.label)} <span aria-hidden="true">${isOpen?'⌃':'↗'}</span></button></th><td>${td(metric,'bias')}</td><td>${td(metric,'rmse')}</td><td>${td(metric,'coverage')}</td><td>${td(metric,'meanCiLength')}</td><td>${esc(item.n)}</td></tr>${isOpen?caseDetail(data,item,setting,mechanism):''}`;
   }).join('');
-  const methodNote=domain==='did_sc'?[method.estimator,method.interval].filter(Boolean).map(text=>esc(text)+'. ').join(''):'';
+  const methodNote=domain==='iv'?[method.estimator,method.folds,method.interval,method.settings].filter(Boolean).map(text=>esc(text.replace(/\.$/,''))+'. ').join(''):domain==='did_sc'?[method.estimator,method.interval].filter(Boolean).map(text=>esc(text)+'. ').join(''):'';
   const comparisons=mechanism.id==='all'?pairedChanges(data,id,pooledCases[0].n):'';
   return `<tr class="stress-detail-row"><td colspan="6"><div class="stress-method-detail"><div class="stress-detail-heading"><div><h3>${esc(method.label)} · settings</h3><p>${methodNote}Choose a mechanism, then open a setting to compare all methods in that case.</p></div><label>Mechanism <select class="stress-mechanism" aria-label="Select mechanism">${options}</select></label></div><p class="stress-mechanism-description">${esc(mechanism?.description||'')}</p><div class="stress-table-wrap"><table class="stress-table stress-cases-table"><thead><tr><th scope="col">Setting</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">95% coverage</th><th scope="col">Mean CI length</th><th scope="col">Tables</th></tr></thead><tbody>${caseRows}</tbody></table></div>${comparisons}</div></td></tr>`;
  }
